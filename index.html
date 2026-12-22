@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Data Visualization: Bar Chart | Alphagen Learning</title>
+
+  <!-- Google Fonts: Poppins & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome & Canvas Confetti CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            alphagen: {
+              purple: '#5E48C4',
+              purpleDark: '#4A3AAD',
+              purpleMid: '#7B6ED4',
+              purplePale: '#EAE7FE',
+              purpleGhost: '#F5F4FF',
+              yellow: '#FFD071',
+              yellowDark: '#E6B84A',
+              yellowPale: '#FFF3CC',
+              nearBlack: '#1A1A1A',
+              darkGrey: '#404048',
+              midGrey: '#888896',
+              lightGrey: '#F2F2F4',
+              cyan: '#59E4FB',
+              cyanDark: '#055F6E',
+              cyanPale: '#E0FAFE',
+              coral: '#ED5661',
+              coralDark: '#993040',
+              coralPale: '#FFF0F1'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background-color: #0f081d;
+      font-family: 'Poppins', sans-serif;
+      color: #1A1A1A;
+      overflow-x: hidden;
+      user-select: none;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slide-stage {
+      width: 1280px;
+      height: 720px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid #EAE7FE;
+      transform-origin: top center;
+    }
+
+    .slide-panel {
+      width: 1280px;
+      height: 720px;
+      padding: 66px 42px 18px 42px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      box-sizing: border-box;
+      background: #ffffff;
+    }
+
+    .slide-panel.active {
+      display: flex;
+      animation: slideInSmooth 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideInSmooth {
+      from { opacity: 0; transform: scale(0.985) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .btn-interactive {
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-interactive:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 20px -5px rgba(94, 72, 196, 0.3);
+    }
+    .btn-interactive:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .nav-bar {
+      width: 1280px;
+      margin: 12px auto 8px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      transform-origin: top center;
+    }
+
+    .nav-btn {
+      background: #2A1C68;
+      color: #FFD071;
+      border: 2px solid #5E48C4;
+      padding: 10px 24px;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: #5E48C4;
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .nav-btn.finish-btn {
+      background: #FFD071;
+      color: #1A1A1A;
+      border-color: #FFD071;
+      animation: pulseFinish 1.6s infinite alternate;
+    }
+
+    @keyframes pulseFinish {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 208, 113, 0.6); }
+      100% { transform: scale(1.05); box-shadow: 0 0 16px 4px rgba(255, 208, 113, 0.4); }
+    }
+
+    .dot-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2A1C68;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot-indicator.active {
+      background: #FFD071;
+      width: 18px;
+      border-radius: 10px;
+    }
+
+    .spark-wavy-underline {
+      position: relative;
+      display: inline-block;
+      color: #5E48C4;
+    }
+    .spark-wavy-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q 5 0, 10 2 T 20 2' fill='none' stroke='%23FFD071' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 20px 12px;
+    }
+
+    .quiz-option {
+      background: #ffffff;
+      border: 2px solid #EAE7FE;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1A1A1A;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .quiz-option:hover {
+      border-color: #5E48C4;
+      background: #F5F4FF;
+      transform: translateX(2px);
+    }
+    .quiz-option.selected-correct {
+      background: #f0fdf4 !important;
+      border-color: #22c55e !important;
+      color: #14532d !important;
+    }
+    .quiz-option.selected-wrong {
+      background: #FFF0F1 !important;
+      border-color: #ED5661 !important;
+      color: #993040 !important;
+    }
+
+    .checkbox-card {
+      background: #ffffff;
+      border: 2px solid #EAE7FE;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .checkbox-card:hover {
+      border-color: #5E48C4;
+      background: #F5F4FF;
+    }
+    .checkbox-card.checked {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .checkbox-box {
+      width: 21px;
+      height: 21px;
+      border: 2px solid #5E48C4;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .checkbox-card.checked .checkbox-box {
+      background: #22c55e;
+      border-color: #22c55e;
+    }
+
+    .code-select {
+      background: #1e293b;
+      color: #FFD071;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-family: 'Fira Code', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .code-select:hover, .code-select:focus {
+      border-color: #59E4FB;
+      background: #0f172a;
+    }
+
+    .code-line-row {
+      padding: 3px 7px;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .code-line-row:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .code-line-row.active-line {
+      background: rgba(94, 72, 196, 0.28);
+      border-left-color: #FFD071;
+    }
+
+    .orient-tab {
+      background: #F5F4FF;
+      border: 2px solid #EAE7FE;
+      color: #5E48C4;
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .orient-tab:hover {
+      border-color: #5E48C4;
+      background: #EAE7FE;
+    }
+    .orient-tab.active-orient-tab {
+      background: #5E48C4;
+      border-color: #5E48C4;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(94, 72, 196, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+<div class="stage-wrapper">
+
+  <!-- TOP ALPHAGEN BRANDING BAR -->
+  <header class="w-full bg-alphagen-purpleDark px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-white shadow-md rounded-2xl mb-3 border border-alphagen-purpleMid">
+    <div class="flex items-center gap-3">
+      <div class="bg-alphagen-yellow text-alphagen-nearBlack px-4 py-2 rounded-xl font-extrabold text-xs md:text-sm shadow-sm flex items-center gap-2">
+        <span class="tracking-wide">ALPHAGEN LEARNING</span>
+      </div>
+      <span class="font-extrabold text-base md:text-lg tracking-tight text-white">
+        Python Data Visualization: Bar Chart
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button onclick="toggleAudio()" id="top-audio-btn" class="bg-alphagen-purple hover:bg-alphagen-purpleMid text-white p-2 rounded-lg transition-all" title="Toggle Sound">
+        <i class="fa-solid fa-volume-high text-base" id="sound-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1280x720 FIXED PRESENTATION STAGE -->
+  <div class="slide-stage">
+
+    <!-- Header Navigation Bar inside Stage -->
+    <header class="w-full bg-white border-b border-alphagen-purplePale px-6 py-2.5 flex items-center justify-between relative z-50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-alphagen-purple flex items-center justify-center text-white text-xl shadow-md shadow-alphagen-purple/20">
+          <i class="fa-solid fa-chart-column"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base text-alphagen-purple tracking-tight">Bar Chart</h1>
+          <p class="text-xs font-semibold text-alphagen-yellowDark">Matplotlib Bar Plots, CSV &amp; Pandas, Vertical &amp; Horizontal Axes</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5" id="header-dots-container"></div>
+
+      <div class="flex items-center gap-3">
+        <span id="slide-counter-pill" class="text-xs font-bold text-alphagen-purple bg-alphagen-purpleGhost px-3.5 py-1.5 rounded-full border border-alphagen-purplePale">
+          Slide 1 / 12
+        </span>
+
+        <select id="slide-dropdown" onchange="goToSlide(parseInt(this.value))" class="text-xs font-bold text-alphagen-nearBlack bg-alphagen-lightGrey hover:bg-slate-200 border border-slate-200 px-3 py-1.5 rounded-xl cursor-pointer focus:outline-none focus:border-alphagen-purple transition max-w-[235px]">
+          <option value="1">1. Title: Bar Chart</option>
+          <option value="2">2. Recap &amp; Today's Agenda</option>
+          <option value="3">3. Applications of Bar Charts</option>
+          <option value="4">4. Which Data Types Work?</option>
+          <option value="5">5. Lab: Daily Screen Time Plot</option>
+          <option value="6">6. Coding Activities 1 &amp; 2</option>
+          <option value="7">7. Section 2: CSV &amp; Pandas</option>
+          <option value="8">8. Why Use CSV &amp; Pandas?</option>
+          <option value="9">9. Sample CSV: social_media_usage.csv</option>
+          <option value="10">10. Lab: Vertical vs Horizontal</option>
+          <option value="11">11. Coding Challenges (V &amp; H)</option>
+          <option value="12">12. Final Knowledge Check</option>
+        </select>
+
+        <button onclick="toggleAudio()" id="audio-btn" class="w-9 h-9 rounded-xl bg-alphagen-purpleGhost hover:bg-alphagen-purplePale text-alphagen-purple border border-alphagen-purplePale flex items-center justify-center text-sm transition btn-interactive" title="Toggle Sound">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= SLIDE 1: TITLE SCREEN ================= -->
+    <div id="slide-1" class="slide-panel active justify-center items-center text-center">
+      <div class="inline-flex items-center gap-2 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale text-alphagen-purple text-xs font-extrabold px-6 py-2 rounded-full mb-6 tracking-wider uppercase">
+        <i class="fa-solid fa-chart-column text-alphagen-yellowDark"></i> PYTHON DATA ANALYTICS • PART 3
+      </div>
+
+      <h1 class="text-5xl md:text-6xl font-extrabold text-alphagen-nearBlack mb-10 tracking-tight leading-tight max-w-4xl">
+        <span class="spark-wavy-underline">Bar Chart</span>
+      </h1>
+
+      <button onclick="nextSlide(); playSound('pop')" class="bg-alphagen-yellow hover:bg-alphagen-yellowDark text-alphagen-nearBlack font-extrabold text-xl px-12 py-5 rounded-2xl shadow-xl btn-interactive flex items-center gap-3">
+        <span>Start Exploring</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- ================= SLIDE 2: RECAP & TODAY'S AGENDA ================= -->
+    <div id="slide-2" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Lesson Overview</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">What Was Done Before &amp; Today's Agenda</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 my-auto items-stretch">
+        <!-- Left Column: What Was Done Before -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-alphagen-purple text-white text-lg flex items-center justify-center shadow">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-alphagen-purple">What Was Done Before</h3>
+            </div>
+
+            <ul class="space-y-3 text-sm font-semibold text-alphagen-nearBlack">
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-purplePale flex items-center gap-3 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                <span>Understanding the <strong>5 Types of Data</strong> (Numerical, Categorical, Ordinal, Time-Series, Boolean)</span>
+              </li>
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-purplePale flex items-center gap-3 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Installing Python Libraries</strong> (Matplotlib, NumPy, Pandas)</span>
+              </li>
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-purplePale flex items-center gap-3 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Understanding Graph Types</strong> (Line, Bar, Scatter, Pie, Histogram)</span>
+              </li>
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-purplePale flex items-center gap-3 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs shrink-0"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Line Plot with CSV &amp; Pandas</strong> using <code class="font-mono text-purple-700 text-xs">pd.read_csv()</code> and <code class="font-mono text-purple-700 text-xs">plt.plot()</code></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: What Will Be Done Today -->
+        <div class="bg-slate-900 border-2 border-slate-800 rounded-3xl p-6 text-white flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+              <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider">TODAY'S AGENDA</span>
+              <span class="text-xs font-mono text-alphagen-cyan font-bold">BAR CHARTS + CSV</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-alphagen-purple text-white font-extrabold flex items-center justify-center shrink-0">1</div>
+                <span class="text-sm font-bold text-slate-100">Learning about Bar Charts &amp; where they are used</span>
+              </div>
+              <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-alphagen-cyan text-alphagen-nearBlack font-extrabold flex items-center justify-center shrink-0">2</div>
+                <span class="text-sm font-bold text-slate-100">Plotting our first Bar Chart (<code class="font-mono text-cyan-300 text-xs">plt.bar()</code>)</span>
+              </div>
+              <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-alphagen-yellow text-alphagen-nearBlack font-extrabold flex items-center justify-center shrink-0">3</div>
+                <span class="text-sm font-bold text-slate-100">Using CSV and Pandas to plot a Bar Chart</span>
+              </div>
+              <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-alphagen-coral text-white font-extrabold flex items-center justify-center shrink-0">4</div>
+                <span class="text-sm font-bold text-slate-100">Changing Axes: Vertical (<code class="font-mono text-yellow-300 text-xs">plt.bar()</code>) vs Horizontal (<code class="font-mono text-yellow-300 text-xs">plt.barh()</code>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 3: APPLICATIONS OF BAR CHARTS ================= -->
+    <div id="slide-3" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Real-World Uses</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Applications of Bar Charts</h2>
+       
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 my-auto">
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-2xl p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-alphagen-purple text-white flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-futbol"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-alphagen-purple mb-1">Sports Analytics</h3>
+          <p class="text-xs text-alphagen-darkGrey font-medium leading-relaxed">Comparing goals, points, or wins across different teams or players.</p>
+        </div>
+
+        <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-2xl p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-alphagen-yellow text-alphagen-nearBlack flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-alphagen-nearBlack mb-1">Education</h3>
+          <p class="text-xs text-alphagen-darkGrey font-medium leading-relaxed">Displaying test score averages per subject or class.</p>
+        </div>
+
+        <div class="bg-alphagen-cyanPale/60 border-2 border-alphagen-cyanDark/30 rounded-2xl p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-alphagen-cyan text-alphagen-nearBlack flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-alphagen-cyanDark mb-1">Retail / E-commerce</h3>
+          <p class="text-xs text-alphagen-darkGrey font-medium leading-relaxed">Ranking products by sales volume or total revenue.</p>
+        </div>
+
+        <div class="bg-alphagen-coralPale border-2 border-alphagen-coral/40 rounded-2xl p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-alphagen-coral text-white flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-alphagen-coralDark mb-1">Social Media</h3>
+          <p class="text-xs text-alphagen-darkGrey font-medium leading-relaxed">Comparing daily usage time or active users across different platforms.</p>
+        </div>
+
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-2xl p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-notes-medical"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-emerald-800 mb-1">Healthcare</h3>
+          <p class="text-xs text-alphagen-darkGrey font-medium leading-relaxed">Showing frequency of symptoms or patient counts by condition.</p>
+        </div>
+
+        <div class="bg-slate-900 border-2 border-slate-800 rounded-2xl p-4 text-white shadow-lg">
+          <div class="w-10 h-10 rounded-xl bg-alphagen-yellow text-alphagen-nearBlack flex items-center justify-center text-lg mb-2.5 shadow">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-alphagen-yellow mb-1">Environment</h3>
+          <p class="text-xs text-slate-300 font-medium leading-relaxed">Visualising energy usage or carbon emissions by country.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 4: WHICH DATA TYPES WORK WITH BAR CHARTS? ================= -->
+    <div id="slide-4" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Interactive Check</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Which Types of Data Can Be Visualized with Bar Charts?</h2>
+      
+      </div>
+
+      <div class="grid grid-cols-5 gap-3 my-auto">
+        <button onclick="checkBarDataType('categorical', this)" class="quiz-option flex-col items-center justify-center text-center p-5 gap-2">
+          <i class="fa-solid fa-tags text-2xl text-alphagen-purple"></i>
+          <span class="font-extrabold text-sm">Categorical</span>
+        </button>
+
+        <button onclick="checkBarDataType('ordinal', this)" class="quiz-option flex-col items-center justify-center text-center p-5 gap-2">
+          <i class="fa-solid fa-arrow-up-1-9 text-2xl text-alphagen-purple"></i>
+          <span class="font-extrabold text-sm">Ordinal</span>
+        </button>
+
+        <button onclick="checkBarDataType('numerical', this)" class="quiz-option flex-col items-center justify-center text-center p-5 gap-2">
+          <i class="fa-solid fa-hashtag text-2xl text-alphagen-purple"></i>
+          <span class="font-extrabold text-sm">Numerical</span>
+        </button>
+
+        <button onclick="checkBarDataType('timeseries', this)" class="quiz-option flex-col items-center justify-center text-center p-5 gap-2">
+          <i class="fa-solid fa-clock text-2xl text-alphagen-purple"></i>
+          <span class="font-extrabold text-sm">Continuous Time-Series</span>
+        </button>
+
+        <button onclick="checkBarDataType('boolean', this)" class="quiz-option flex-col items-center justify-center text-center p-5 gap-2">
+          <i class="fa-solid fa-toggle-on text-2xl text-alphagen-purple"></i>
+          <span class="font-extrabold text-sm">Single Boolean</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Feedback Box -->
+      <div id="bar-dt-feedback" class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-2xl p-4 text-center text-sm font-bold text-alphagen-purple min-h-[78px] flex flex-col items-center justify-center gap-1">
+        <span>Click any data type card above to see if it works with a Bar Chart!</span>
+        <span class="text-xs font-semibold text-alphagen-midGrey">Found correct types: <strong id="bar-dt-count" class="text-alphagen-purple">0 / 3</strong></span>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 5: FIRST PLOT LAB - DAILY SOCIAL MEDIA SCREEN TIME ================= -->
+    <div id="slide-5" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">First Plot • Interactive Lab</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Daily Screen Time on Social Media Apps</h2>
+      </div>
+
+      <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
+        <!-- Left: Interactive Code with Dropdowns (7 cols) -->
+        <div class="col-span-7 bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 text-white flex flex-col justify-between shadow-xl">
+          <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 font-mono text-[11px] leading-snug space-y-1 max-h-[345px] overflow-y-auto">
+            <div id="s5-line-1" onclick="explainS5Line(1)" class="code-line-row active-line">
+              <div><span class="text-purple-400 font-bold">import</span> <span class="text-cyan-300">matplotlib.pyplot</span> <span class="text-purple-400 font-bold">as</span> plt</div>
+              <div><span class="text-purple-400 font-bold">import</span> <span class="text-cyan-300">numpy</span> <span class="text-purple-400 font-bold">as</span> np</div>
+            </div>
+
+            <div id="s5-line-2" onclick="explainS5Line(2)" class="code-line-row">
+              apps = [<span class="text-emerald-300">'Instagram', 'TikTok', 'YouTube', 'Snapchat', 'Facebook'</span>]
+            </div>
+
+            <div id="s5-line-3" onclick="explainS5Line(3)" class="code-line-row flex flex-wrap items-center gap-1">
+              <span>screen_time = np.array([</span>
+              <select id="s5-v0" onchange="explainS5Line(3); renderS5Chart()" class="code-select" title="Instagram"></select>,
+              <select id="s5-v1" onchange="explainS5Line(3); renderS5Chart()" class="code-select" title="TikTok"></select>,
+              <select id="s5-v2" onchange="explainS5Line(3); renderS5Chart()" class="code-select" title="YouTube"></select>,
+              <select id="s5-v3" onchange="explainS5Line(3); renderS5Chart()" class="code-select" title="Snapchat"></select>,
+              <select id="s5-v4" onchange="explainS5Line(3); renderS5Chart()" class="code-select" title="Facebook"></select>
+              <span>])</span>
+            </div>
+
+            <div id="s5-line-4" onclick="explainS5Line(4)" class="code-line-row space-y-1">
+              <div>plt.<span class="text-yellow-300 font-bold">bar</span>(</div>
+              <div class="pl-4">apps,</div>
+              <div class="pl-4">screen_time,</div>
+              <div class="pl-4">color=<select id="s5-color" onchange="explainS5Line(4); renderS5Chart()" class="code-select">
+                <option value="#87CEEB" selected>'skyblue'</option>
+                <option value="#F97316">'orange'</option>
+                <option value="#008080">'teal'</option>
+                <option value="#5E48C4">'#5E48C4'</option>
+                <option value="#ED5661">'#FF6B6B'</option>
+              </select>,</div>
+              <div class="pl-4">edgecolor=<select id="s5-edge" onchange="explainS5Line(4); renderS5Chart()" class="code-select">
+                <option value="none" selected>None</option>
+                <option value="#1A1A1A">'black'</option>
+                <option value="#5E48C4">'purple'</option>
+              </select>,</div>
+              <div class="pl-4">width=<select id="s5-width" onchange="explainS5Line(4); renderS5Chart()" class="code-select">
+                <option value="0.5">0.5</option>
+                <option value="0.7">0.7</option>
+                <option value="0.8" selected>0.8</option>
+                <option value="0.95">0.95</option>
+              </select>,</div>
+              <div class="pl-4">alpha=<select id="s5-alpha" onchange="explainS5Line(4); renderS5Chart()" class="code-select">
+                <option value="0.5">0.5</option>
+                <option value="0.7">0.7</option>
+                <option value="0.9" selected>0.9</option>
+                <option value="1.0">1.0</option>
+              </select></div>
+              <div>)</div>
+            </div>
+
+            <div id="s5-line-5" onclick="explainS5Line(5)" class="code-line-row space-y-0.5">
+              <div>plt.title(<span class="text-emerald-300">'Daily Social Media Screen Time'</span>)</div>
+              <div>plt.xlabel(<span class="text-emerald-300">'Social Media Apps'</span>)</div>
+              <div>plt.ylabel(<span class="text-emerald-300">'Time Spent (Minutes)'</span>)</div>
+            </div>
+
+            <div id="s5-line-6" onclick="explainS5Line(6)" class="code-line-row space-y-0.5">
+              <div>plt.grid(axis=<span class="text-emerald-300">'y'</span>, linestyle=<span class="text-emerald-300">'--'</span>, alpha=0.6)</div>
+              <div>plt.savefig(<span class="text-emerald-300">'screen_time_bar_chart.png'</span>, dpi=150, bbox_inches=<span class="text-emerald-300">'tight'</span>)</div>
+              <div>plt.show()</div>
+            </div>
+          </div>
+
+          <div id="s5-explain" class="bg-slate-950/95 p-3 rounded-2xl border border-alphagen-cyan/40 text-xs font-sans text-slate-200 leading-relaxed">
+            <strong class="text-alphagen-yellow"><i class="fa-solid fa-circle-info mr-1"></i> Syntax Tip:</strong> Change any dropdown above (<code class="font-mono text-cyan-300">screen_time</code>, <code class="font-mono">color</code>, <code class="font-mono">edgecolor</code>, <code class="font-mono">width</code>, <code class="font-mono">alpha</code>) to watch both the code and the bar chart update live!
+          </div>
+        </div>
+
+        <!-- Right: Live Bar Chart Output (5 cols) -->
+        <div class="col-span-5 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-4 flex flex-col justify-between items-center">
+          <div class="w-full flex justify-between items-center">
+            <span class="text-xs font-extrabold text-alphagen-purple uppercase"><i class="fa-solid fa-chart-column mr-1"></i> Live Bar Chart</span>
+            <span class="text-[10px] font-mono font-bold bg-white px-2.5 py-0.5 rounded-full border border-alphagen-purplePale text-alphagen-purple">plt.bar()</span>
+          </div>
+
+          <div class="my-auto w-full bg-white rounded-2xl border-2 border-slate-300 p-2 shadow-md flex items-center justify-center">
+            <canvas id="canvas-s5-bar" width="440" height="310" class="w-full h-auto rounded-lg"></canvas>
+          </div>
+
+          <div class="w-full bg-white p-2 rounded-xl border border-alphagen-purplePale text-center text-[11px] font-bold text-alphagen-purple">
+            Syntax: <code class="font-mono">plt.bar(x_values, y_values, color=...)</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 6: CODING ACTIVITIES 1 & 2 (NO SYNTAX) ================= -->
+    <div id="slide-6" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Hands-On Practice</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Coding Activities: Bar Charts</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
+        <!-- Activity 1 -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-purple text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CODING ACTIVITY 1</span>
+            <h3 class="font-extrabold text-lg text-alphagen-purple mt-2 mb-3">Your Own Daily Screen Time</h3>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="checkbox-card" id="a1-1" onclick="toggleCheck('a1-1', 'a1', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">1. Create your own bar chart using 5 apps you use most and your daily minutes for each.</span>
+              </div>
+              <div class="checkbox-card" id="a1-2" onclick="toggleCheck('a1-2', 'a1', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">2. Add a clear chart title, x-axis label, y-axis label, and a background grid along the vertical axis.</span>
+              </div>
+              <div class="checkbox-card" id="a1-3" onclick="toggleCheck('a1-3', 'a1', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">3. Save your chart as a PNG image named <strong>my_screen_time.png</strong> and display it on screen.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 p-2.5 bg-white border border-alphagen-purplePale rounded-xl text-[11px] font-bold text-alphagen-purple">
+            <strong>Observation:</strong> Which app takes up the most time, and which takes the least? (<span id="a1-count">0 / 3</span> done)
+          </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CODING ACTIVITY 2</span>
+            <h3 class="font-extrabold text-lg text-alphagen-nearBlack mt-2 mb-3">Customizing Bar Appearance</h3>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="checkbox-card" id="a2-1" onclick="toggleCheck('a2-1', 'a2', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">1. Change the bar fill color from sky blue to orange, teal, steelblue, or a hex color of your choice.</span>
+              </div>
+              <div class="checkbox-card" id="a2-2" onclick="toggleCheck('a2-2', 'a2', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">2. Add a visible black outline around each bar and test changing the bar width and transparency.</span>
+              </div>
+              <div class="checkbox-card" id="a2-3" onclick="toggleCheck('a2-3', 'a2', 3)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">3. Note how bar outlines and width affect readability when comparing bars side by side.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 p-2.5 bg-white border border-alphagen-yellowDark rounded-xl text-[11px] font-bold text-alphagen-nearBlack">
+            <strong>Observation:</strong> Which combination of fill color, outline, and width looked clearest? (<span id="a2-count">0 / 3</span> done)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 7: SECTION 2 DIVIDER ================= -->
+    <div id="slide-7" class="slide-panel justify-center items-center text-center bg-alphagen-purpleGhost">
+      <div class="inline-flex items-center gap-2 bg-white border-2 border-alphagen-purplePale text-alphagen-purple text-xs font-extrabold px-6 py-2 rounded-full mb-5 tracking-wider uppercase shadow-sm">
+        <i class="fa-solid fa-file-csv text-alphagen-yellowDark"></i> SECTION 2
+      </div>
+
+      <h2 class="text-4xl md:text-5xl font-extrabold text-alphagen-nearBlack mb-4 leading-tight max-w-3xl">
+        Plotting Bar Charts Using <br><span class="spark-wavy-underline">CSV and Pandas</span>
+      </h2>
+
+    
+
+      <button onclick="nextSlide(); playSound('pop')" class="bg-alphagen-purple hover:bg-alphagen-purpleDark text-white font-extrabold text-lg px-10 py-4 rounded-2xl shadow-lg btn-interactive flex items-center gap-3">
+        <span>Continue to Section 2</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- ================= SLIDE 8: WHY DO WE NEED CSV & PANDAS? ================= -->
+    <div id="slide-8" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Concept Check</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Why Do We Need to Use CSV and Pandas?</h2>
+       
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 my-auto">
+        <button onclick="toggleWhyCsv(this, true)" class="quiz-option p-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📝</span>
+            <strong class="text-alphagen-nearBlack">Update data easily without editing the Python code</strong>
+          </div>
+          <span class="why-csv-badge text-xs font-extrabold"></span>
+        </button>
+
+        <button onclick="toggleWhyCsv(this, false)" class="quiz-option p-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🔋</span>
+            <strong class="text-alphagen-nearBlack">Make the computer's battery charge twice as fast</strong>
+          </div>
+          <span class="why-csv-badge text-xs font-extrabold"></span>
+        </button>
+
+        <button onclick="toggleWhyCsv(this, true)" class="quiz-option p-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📊</span>
+            <strong class="text-alphagen-nearBlack">Handle hundreds or thousands of rows in labelled tables</strong>
+          </div>
+          <span class="why-csv-badge text-xs font-extrabold"></span>
+        </button>
+
+        <button onclick="toggleWhyCsv(this, true)" class="quiz-option p-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌐</span>
+            <strong class="text-alphagen-nearBlack">Work with real datasets from Excel, Sheets, or the web</strong>
+          </div>
+          <span class="why-csv-badge text-xs font-extrabold"></span>
+        </button>
+      </div>
+
+      <div id="why-csv-feedback" class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3 rounded-xl text-xs font-bold text-alphagen-purple text-center">
+        Select all 3 correct reasons (<span id="why-csv-count">0 / 3</span> found)
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 9: SAMPLE CSV FILE (social_media_usage.csv) ================= -->
+    <div id="slide-9" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Dataset Preview</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Sample CSV: <code class="font-mono">social_media_usage.csv</code></h2>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
+        <!-- Raw CSV -->
+        <div class="col-span-5 bg-slate-900 border-2 border-slate-800 rounded-3xl p-5 text-white flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+              <span class="font-mono text-xs font-extrabold text-alphagen-yellow">social_media_usage.csv</span>
+              <span class="text-[10px] font-mono bg-slate-800 text-cyan-300 px-2.5 py-0.5 rounded-full">100 Students</span>
+            </div>
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 font-mono text-xs leading-loose">
+              <div class="text-alphagen-yellow font-bold border-b border-slate-800 pb-1 mb-1">App,Users</div>
+              <div class="text-emerald-300">Instagram,28</div>
+              <div class="text-emerald-300">TikTok,22</div>
+              <div class="text-emerald-300">YouTube,18</div>
+              <div class="text-emerald-300">Snapchat,12</div>
+              <div class="text-emerald-300">Discord,8</div>
+              <div class="text-emerald-300">Facebook,5</div>
+              <div class="text-emerald-300">Reddit,4</div>
+              <div class="text-emerald-300">LinkedIn,3</div>
+            </div>
+          </div>
+          <div class="text-[11px] font-bold text-alphagen-cyan bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono">
+            data = pd.read_csv('social_media_usage.csv')
+          </div>
+        </div>
+
+        <!-- Pandas DataFrame Table -->
+        <div class="col-span-7 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-extrabold text-base text-alphagen-purple mb-2.5">How Pandas Loads It into a DataFrame</h3>
+            <div class="bg-white rounded-2xl border-2 border-alphagen-purplePale overflow-hidden shadow-sm">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-alphagen-purple text-white font-extrabold">
+                    <th class="p-2 border-r border-alphagen-purpleMid w-14">Index</th>
+                    <th class="p-2 border-r border-alphagen-purpleMid">data['App']</th>
+                    <th class="p-2">data['Users']</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono font-semibold text-alphagen-nearBlack">
+                  <tr class="border-b border-alphagen-purplePale"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">0</td><td class="p-1.5 border-r border-alphagen-purplePale">Instagram</td><td class="p-1.5 text-alphagen-purple font-bold">28</td></tr>
+                  <tr class="border-b border-alphagen-purplePale bg-alphagen-purpleGhost/40"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">1</td><td class="p-1.5 border-r border-alphagen-purplePale">TikTok</td><td class="p-1.5 text-alphagen-purple font-bold">22</td></tr>
+                  <tr class="border-b border-alphagen-purplePale"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">2</td><td class="p-1.5 border-r border-alphagen-purplePale">YouTube</td><td class="p-1.5 text-alphagen-purple font-bold">18</td></tr>
+                  <tr class="border-b border-alphagen-purplePale bg-alphagen-purpleGhost/40"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">3</td><td class="p-1.5 border-r border-alphagen-purplePale">Snapchat</td><td class="p-1.5 text-alphagen-purple font-bold">12</td></tr>
+                  <tr class="border-b border-alphagen-purplePale"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">4</td><td class="p-1.5 border-r border-alphagen-purplePale">Discord</td><td class="p-1.5 text-alphagen-purple font-bold">8</td></tr>
+                  <tr class="border-b border-alphagen-purplePale bg-alphagen-purpleGhost/40"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">5</td><td class="p-1.5 border-r border-alphagen-purplePale">Facebook</td><td class="p-1.5 text-alphagen-purple font-bold">5</td></tr>
+                  <tr class="border-b border-alphagen-purplePale"><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">6</td><td class="p-1.5 border-r border-alphagen-purplePale">Reddit</td><td class="p-1.5 text-alphagen-purple font-bold">4</td></tr>
+                  <tr><td class="p-1.5 border-r border-alphagen-purplePale text-slate-400">7</td><td class="p-1.5 border-r border-alphagen-purplePale">LinkedIn</td><td class="p-1.5 text-alphagen-purple font-bold">3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="text-xs font-bold text-alphagen-purple bg-white p-2.5 rounded-xl border border-alphagen-purplePale text-center">
+            Save <code>social_media_usage.csv</code> in the same folder as your Python script!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 10: TABBED VERTICAL VS HORIZONTAL BAR CHART LAB ================= -->
+    <div id="slide-10" class="slide-panel bg-white justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Interactive Lab • CSV + Pandas</span>
+          <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Social Media Usage: Vertical vs Horizontal</h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-2.5">
+          <button id="tab-vertical" onclick="switchOrientTab('vertical')" class="orient-tab active-orient-tab">
+            <i class="fa-solid fa-chart-column"></i> Vertical Bar Chart
+          </button>
+          <button id="tab-horizontal" onclick="switchOrientTab('horizontal')" class="orient-tab">
+            <i class="fa-solid fa-chart-bar"></i> Horizontal Bar Chart
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
+        <!-- Left: Dynamic Code Panel (7 cols) -->
+        <div class="col-span-7 bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 text-white flex flex-col justify-between shadow-xl">
+          <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 font-mono text-[11px] leading-snug space-y-1.5 max-h-[345px] overflow-y-auto">
+            <div class="text-slate-400"># Import libraries</div>
+            <div><span class="text-purple-400 font-bold">import</span> pandas <span class="text-purple-400 font-bold">as</span> pd</div>
+            <div><span class="text-purple-400 font-bold">import</span> matplotlib.pyplot <span class="text-purple-400 font-bold">as</span> plt</div>
+
+            <div class="text-slate-400 pt-1"># Read CSV file</div>
+            <div>data = pd.<span class="text-yellow-300 font-bold">read_csv</span>(<span class="text-emerald-300">'social_media_usage.csv'</span>)</div>
+
+            <div class="pt-1 text-slate-400" id="s10-code-comment"># Create Vertical Bar Chart</div>
+            <div class="bg-slate-900/90 p-2 rounded-xl border border-alphagen-purpleMid space-y-1">
+              <div><span id="s10-func-call" class="text-yellow-300 font-bold">plt.bar</span>(</div>
+              <div class="pl-4">data[<span class="text-emerald-300">'App'</span>],</div>
+              <div class="pl-4">data[<span class="text-emerald-300">'Users'</span>],</div>
+              <div class="pl-4">color=<select id="s10-color" onchange="renderS10Chart()" class="code-select">
+                <option value="#FF7F50" selected>'coral'</option>
+                <option value="#48D1CC">'mediumturquoise'</option>
+                <option value="#4682B4">'steelblue'</option>
+                <option value="#FFD700">'gold'</option>
+                <option value="#5E48C4">'#5E48C4'</option>
+              </select></div>
+              <div>)</div>
+            </div>
+
+            <div class="pt-1 text-slate-400"># Add title and labels</div>
+            <div>plt.title(<span class="text-emerald-300">'Social Media Usage Among 100 Students'</span>)</div>
+            <div id="s10-labels-code" class="space-y-0.5">
+              <div>plt.xlabel(<span class="text-emerald-300">'Social Media Apps'</span>)</div>
+              <div>plt.ylabel(<span class="text-emerald-300">'Number of Users'</span>)</div>
+            </div>
+
+            <div class="pt-1 text-slate-400"># Add grid, save and display</div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span>plt.grid(axis=</span>
+              <select id="s10-grid-axis" onchange="renderS10Chart()" class="code-select">
+                <option value="y" selected>'y'</option>
+                <option value="x">'x'</option>
+                <option value="both">'both'</option>
+              </select>,
+              <span>linestyle=</span>
+              <select id="s10-grid-style" onchange="renderS10Chart()" class="code-select">
+                <option value="--" selected>'--'</option>
+                <option value="-">'-'</option>
+                <option value=":">':'</option>
+              </select>,
+              <span>alpha=</span>
+              <select id="s10-grid-alpha" onchange="renderS10Chart()" class="code-select">
+                <option value="0.3">0.3</option>
+                <option value="0.6" selected>0.6</option>
+                <option value="0.9">0.9</option>
+              </select>)
+            </div>
+
+            <div id="s10-save-code" class="space-y-0.5">
+              <div>plt.savefig(<span class="text-emerald-300">'social_media_vertical.png'</span>, dpi=150, bbox_inches=<span class="text-emerald-300">'tight'</span>)</div>
+              <div>plt.show()</div>
+            </div>
+          </div>
+
+          <div id="s10-explain" class="bg-slate-950/95 p-3 rounded-2xl border border-alphagen-cyan/40 text-xs font-sans text-slate-200 leading-relaxed">
+            <strong class="text-alphagen-yellow">Vertical Bar Chart:</strong> Uses <code class="font-mono text-cyan-300">plt.bar()</code> with app names on the x-axis, bars growing upward, and <code class="font-mono">axis='y'</code> horizontal grid lines!
+          </div>
+        </div>
+
+        <!-- Right: Live Chart Canvas (5 cols) -->
+        <div class="col-span-5 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-4 flex flex-col justify-between items-center">
+          <div class="w-full flex justify-between items-center">
+            <span class="text-xs font-extrabold text-alphagen-purple uppercase"><i class="fa-solid fa-display mr-1"></i> Live Chart Output</span>
+            <span id="s10-badge" class="text-[10px] font-mono font-bold bg-white px-2.5 py-0.5 rounded-full border border-alphagen-purplePale text-alphagen-purple">plt.bar() • Vertical</span>
+          </div>
+
+          <div class="my-auto w-full bg-white rounded-2xl border-2 border-slate-300 p-2 shadow-md flex items-center justify-center">
+            <canvas id="canvas-s10-bar" width="440" height="310" class="w-full h-auto rounded-lg"></canvas>
+          </div>
+
+          <div class="w-full bg-white p-2 rounded-xl border border-alphagen-purplePale text-center text-[11px] font-bold text-alphagen-purple">
+            Switch between <strong>Vertical</strong> and <strong>Horizontal</strong> tabs above to compare!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 11: CODING CHALLENGES (VERTICAL & HORIZONTAL, NO SYNTAX) ================= -->
+    <div id="slide-11" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Hands-On Practice</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Coding Challenges: Vertical &amp; Horizontal Charts</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
+        <!-- Challenge 1: Vertical -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-purple text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CHALLENGE 1 • VERTICAL</span>
+            <h3 class="font-extrabold text-lg text-alphagen-purple mt-2 mb-3">Favourite Subjects (Vertical Bar Chart)</h3>
+
+            <div class="space-y-2 text-xs">
+              <div class="checkbox-card" id="c1-1" onclick="toggleCheck('c1-1', 'c1', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">1. Create a CSV file named <strong>favourite_subjects.csv</strong> with columns <strong>Subject</strong> and <strong>Students</strong> (at least 6 subjects).</span>
+              </div>
+              <div class="checkbox-card" id="c1-2" onclick="toggleCheck('c1-2', 'c1', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">2. Read the CSV using Pandas and plot a <strong>vertical bar chart</strong> using the color <strong>steelblue</strong>.</span>
+              </div>
+              <div class="checkbox-card" id="c1-3" onclick="toggleCheck('c1-3', 'c1', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">3. Tilt the x-axis subject labels by 45 degrees so they do not overlap, and add a horizontal grid.</span>
+              </div>
+              <div class="checkbox-card" id="c1-4" onclick="toggleCheck('c1-4', 'c1', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">4. Save the vertical chart with its own unique PNG filename and display it on screen.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 p-2.5 bg-white border border-alphagen-purplePale rounded-xl text-[11px] font-bold text-alphagen-purple">
+            <strong>Observation:</strong> How did rotating the x-axis labels help readability? (<span id="c1-count">0 / 4</span> done)
+          </div>
+        </div>
+
+        <!-- Challenge 2: Horizontal -->
+        <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CHALLENGE 2 • HORIZONTAL</span>
+            <h3 class="font-extrabold text-lg text-alphagen-nearBlack mt-2 mb-3">Favourite Subjects (Horizontal Bar Chart)</h3>
+
+            <div class="space-y-2 text-xs">
+              <div class="checkbox-card" id="c2-1" onclick="toggleCheck('c2-1', 'c2', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">1. Reuse <strong>favourite_subjects.csv</strong> and plot a <strong>horizontal bar chart</strong> with the bar color set to <strong>gold</strong>.</span>
+              </div>
+              <div class="checkbox-card" id="c2-2" onclick="toggleCheck('c2-2', 'c2', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">2. Swap the x-axis and y-axis labels so they correctly match the horizontal orientation.</span>
+              </div>
+              <div class="checkbox-card" id="c2-3" onclick="toggleCheck('c2-3', 'c2', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">3. Add grid lines along the <strong>x-axis</strong> (vertical dashed lines) to make reading bar lengths effortless.</span>
+              </div>
+              <div class="checkbox-card" id="c2-4" onclick="toggleCheck('c2-4', 'c2', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">4. Save this horizontal chart with a different PNG filename from Challenge 1 and display it.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 p-2.5 bg-white border border-alphagen-yellowDark rounded-xl text-[11px] font-bold text-alphagen-nearBlack">
+            <strong>Observation:</strong> Which orientation made long subject names easier to read? (<span id="c2-count">0 / 4</span> done)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 12: FINAL KNOWLEDGE CHECK ================= -->
+    <div id="slide-12" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Final Knowledge Check</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Bar Chart Mastery Quiz</h2>
+      </div>
+
+      <div class="space-y-3 my-auto">
+        <!-- Q1 -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
+          <div class="max-w-md">
+            <h4 class="font-extrabold text-sm text-alphagen-nearBlack">1. What is the correct syntax for plotting a vertical bar chart in Matplotlib?</h4>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="checkFinalQuiz(this, true)" class="quiz-option px-3.5 py-2 font-mono text-xs">plt.bar(x, y, color='coral')</button>
+            <button onclick="checkFinalQuiz(this, false)" class="quiz-option px-3.5 py-2 font-mono text-xs">plt.plot_bar(x, y)</button>
+            <button onclick="checkFinalQuiz(this, false)" class="quiz-option px-3.5 py-2 font-mono text-xs">plt.barh(x, y)</button>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
+          <div class="max-w-md">
+            <h4 class="font-extrabold text-sm text-alphagen-nearBlack">2. What is the syntax for reading a CSV file into a Pandas DataFrame?</h4>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="checkFinalQuiz(this, false)" class="quiz-option px-3.5 py-2 font-mono text-xs">plt.read_csv('file.csv')</button>
+            <button onclick="checkFinalQuiz(this, true)" class="quiz-option px-3.5 py-2 font-mono text-xs">pd.read_csv('file.csv')</button>
+            <button onclick="checkFinalQuiz(this, false)" class="quiz-option px-3.5 py-2 font-mono text-xs">np.open_csv('file.csv')</button>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
+          <div class="max-w-md">
+            <h4 class="font-extrabold text-sm text-alphagen-nearBlack">3. In <code class="font-mono text-purple-700">plt.bar(data['App'], data['Users'], color='coral')</code>, what are the 3 values used?</h4>
+          </div>
+          <div class="flex gap-2 shrink-0 max-w-[540px]">
+            <button onclick="checkFinalQuiz(this, true)" class="quiz-option px-3 py-2 text-xs">1st: x-axis value, 2nd: height of the bar, 3rd: color</button>
+            <button onclick="checkFinalQuiz(this, false)" class="quiz-option px-3 py-2 text-xs">1st: title, 2nd: grid alpha, 3rd: DPI</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button onclick="triggerGrandCelebration()" class="w-full bg-alphagen-yellow hover:bg-alphagen-yellowDark text-alphagen-nearBlack font-extrabold py-3.5 rounded-2xl text-base btn-interactive shadow-lg flex items-center justify-center gap-3">
+          <i class="fa-solid fa-trophy text-alphagen-purple text-xl"></i>
+          <span>Celebrate</span>
+          <span>🎉</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Control Bar -->
+  <div class="nav-bar">
+    <button id="prev-btn" class="nav-btn btn-interactive" onclick="prevSlide()" disabled>
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Previous</span>
+    </button>
+
+    <span class="text-xs font-semibold text-white/90">
+      Use Arrow Keys (← / →) or buttons to navigate slides
+    </span>
+
+    <button id="next-btn" class="nav-btn btn-interactive" onclick="handleNextOrFinish()">
+      <span id="next-btn-text">Next</span>
+      <i id="next-btn-icon" class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 1;
+const totalSlides = 12;
+let soundEnabled = true;
+let audioCtx = null;
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'correct') {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(523, now);
+      o.frequency.exponentialRampToValueAtTime(659, now + 0.15);
+      g.gain.setValueAtTime(0.1, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      o.start();
+      o.stop(now + 0.3);
+    } else if (type === 'wrong') {
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(180, now);
+      o.frequency.linearRampToValueAtTime(110, now + 0.2);
+      g.gain.setValueAtTime(0.1, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      o.start();
+      o.stop(now + 0.25);
+    } else {
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(360, now);
+      o.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+      g.gain.setValueAtTime(0.1, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      o.start();
+      o.stop(now + 0.08);
+    }
+  } catch (e) {}
+}
+
+function toggleAudio() {
+  soundEnabled = !soundEnabled;
+  const iconHtml = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+  const topBtn = document.getElementById('top-audio-btn');
+  const stageBtn = document.getElementById('audio-btn');
+  if (topBtn) topBtn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high text-base"></i>' : '<i class="fa-solid fa-volume-xmark text-base"></i>';
+  if (stageBtn) stageBtn.innerHTML = iconHtml;
+}
+
+function triggerSuccessConfetti() {
+  playSound('correct');
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 75, spread: 60, origin: { y: 0.6 } });
+  }
+}
+
+function triggerGrandCelebration() {
+  playSound('correct');
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#5E48C4', '#FFD071', '#59E4FB', '#ED5661', '#10B981'] });
+    setTimeout(() => {
+      confetti({ particleCount: 90, angle: 60, spread: 55, origin: { x: 0 } });
+      confetti({ particleCount: 90, angle: 120, spread: 55, origin: { x: 1 } });
+    }, 250);
+  }
+}
+
+function initHeaderDots() {
+  const c = document.getElementById('header-dots-container');
+  if (!c) return;
+  c.innerHTML = '';
+  for (let i = 1; i <= totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot-indicator ' + (i === 1 ? 'active' : '');
+    d.onclick = () => goToSlide(i);
+    c.appendChild(d);
+  }
+}
+
+function updateSlideDisplay() {
+  document.querySelectorAll('.slide-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === currentSlide));
+  document.querySelectorAll('.dot-indicator').forEach((d, i) => d.classList.toggle('active', i + 1 === currentSlide));
+
+  const pill = document.getElementById('slide-counter-pill');
+  const dd = document.getElementById('slide-dropdown');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const nextText = document.getElementById('next-btn-text');
+  const nextIcon = document.getElementById('next-btn-icon');
+
+  if (pill) pill.innerText = `Slide ${currentSlide} / ${totalSlides}`;
+  if (dd) dd.value = currentSlide;
+  if (prevBtn) prevBtn.disabled = currentSlide === 1;
+
+  if (nextBtn && nextText && nextIcon) {
+    if (currentSlide === totalSlides) {
+      nextText.innerText = 'End & Celebrate';
+      nextIcon.className = 'fa-solid fa-flag-checkered';
+      nextBtn.classList.add('finish-btn');
+    } else {
+      nextText.innerText = 'Next';
+      nextIcon.className = 'fa-solid fa-arrow-right';
+      nextBtn.classList.remove('finish-btn');
+    }
+  }
+}
+
+function handleNextOrFinish() {
+  if (currentSlide === totalSlides) triggerGrandCelebration();
+  else nextSlide();
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides) {
+    currentSlide++;
+    updateSlideDisplay();
+    playSound('pop');
+  }
+}
+
+function prevSlide() {
+  if (currentSlide > 1) {
+    currentSlide--;
+    updateSlideDisplay();
+    playSound('pop');
+  }
+}
+
+function goToSlide(n) {
+  if (n >= 1 && n <= totalSlides) {
+    currentSlide = n;
+    updateSlideDisplay();
+    playSound('pop');
+  }
+}
+
+function fitStageToScreen() {
+  const stage = document.querySelector('.slide-stage');
+  const nav = document.querySelector('.nav-bar');
+  if (!stage) return;
+  const availableWidth = window.innerWidth - 32;
+  if (availableWidth < 1280) {
+    const scale = availableWidth / 1280;
+    stage.style.transform = `scale(${scale})`;
+    stage.style.marginBottom = `-${720 * (1 - scale)}px`;
+    if (nav) nav.style.transform = `scale(${scale})`;
+  } else {
+    stage.style.transform = 'none';
+    stage.style.marginBottom = '0px';
+    if (nav) nav.style.transform = 'none';
+  }
+}
+
+/* SLIDE 4: BAR CHART DATA TYPE CHECK */
+let foundBarTypes = 0;
+const barTypeMessages = {
+  categorical: { ok: true, msg: 'Yes, this will work! Distinct groups with no natural order — e.g., apps, countries, subjects.' },
+  ordinal: { ok: true, msg: 'Yes, this will work! Ordered categories where comparison matters — e.g., ratings, grades, sizes.' },
+  numerical: { ok: true, msg: 'Yes, this will work! A single numerical value per category — e.g., minutes used, test scores.' },
+  timeseries: { ok: false, msg: 'Not possible for continuous time-series trends — a Line Chart is better suited for that.' },
+  boolean: { ok: false, msg: 'Not possible for a single True/False value — you need categories with numeric values to compare.' }
+};
+
+function checkBarDataType(key, btn) {
+  const info = barTypeMessages[key];
+  const fb = document.getElementById('bar-dt-feedback');
+  if (info.ok) {
+    if (!btn.classList.contains('selected-correct')) {
+      btn.classList.add('selected-correct');
+      foundBarTypes++;
+    }
+    fb.className = 'bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 text-center text-sm font-bold text-emerald-900 min-h-[78px] flex flex-col items-center justify-center gap-1';
+    fb.innerHTML = `<span>${info.msg}</span><span class="text-xs font-semibold text-emerald-700">Found correct types: <strong>${foundBarTypes} / 3</strong></span>`;
+    if (foundBarTypes === 3) triggerSuccessConfetti();
+    else playSound('correct');
+  } else {
+    btn.classList.add('selected-wrong');
+    fb.className = 'bg-red-50 border-2 border-red-400 rounded-2xl p-4 text-center text-sm font-bold text-red-900 min-h-[78px] flex flex-col items-center justify-center gap-1';
+    fb.innerHTML = `<span>${info.msg}</span><span class="text-xs font-semibold text-red-700">Found correct types: <strong>${foundBarTypes} / 3</strong></span>`;
+    playSound('wrong');
+  }
+}
+
+/* SLIDE 5: INTERACTIVE DAILY SCREEN TIME BAR CHART */
+const s5LineHelp = {
+  1: '<strong class="text-alphagen-yellow">Line 1 — Imports:</strong> Loads Matplotlib for plotting and NumPy for numerical arrays.',
+  2: '<strong class="text-alphagen-yellow">Line 2 — Categories:</strong> Defines the 5 social media app names shown along the x-axis.',
+  3: '<strong class="text-alphagen-yellow">Line 3 — Values:</strong> Defines the screen time in minutes for each app as a NumPy array.',
+  4: '<strong class="text-alphagen-yellow">Line 4 — plt.bar():</strong> Sets categories, bar heights, fill color, outline edgecolor, width, and transparency (alpha).',
+  5: '<strong class="text-alphagen-yellow">Line 5 — Title &amp; Labels:</strong> Adds clear context with title, xlabel, and ylabel.',
+  6: '<strong class="text-alphagen-yellow">Line 6 — Grid, Save &amp; Show:</strong> Adds horizontal grid lines behind bars, exports PNG at 150 DPI, and displays the window.'
+};
+
+function explainS5Line(num) {
+  document.querySelectorAll('#slide-5 .code-line-row').forEach(r => r.classList.remove('active-line'));
+  document.getElementById(`s5-line-${num}`)?.classList.add('active-line');
+  const box = document.getElementById('s5-explain');
+  if (box && s5LineHelp[num]) box.innerHTML = s5LineHelp[num];
+}
+
+function initS5Dropdowns() {
+  const defaults = [120, 90, 150, 60, 45];
+  defaults.forEach((defVal, idx) => {
+    const sel = document.getElementById(`s5-v${idx}`);
+    if (!sel) return;
+    sel.innerHTML = '';
+    for (let v = 15; v <= 180; v += 15) {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.text = v;
+      if (v === defVal) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+function renderS5Chart() {
+  const canvas = document.getElementById('canvas-s5-bar');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+
+  const apps = ['Instagram', 'TikTok', 'YouTube', 'Snapchat', 'Facebook'];
+  const vals = [0, 1, 2, 3, 4].map(i => parseFloat(document.getElementById(`s5-v${i}`)?.value || '60'));
+  const fillCol = document.getElementById('s5-color')?.value || '#87CEEB';
+  const edgeCol = document.getElementById('s5-edge')?.value || 'none';
+  const barWFactor = parseFloat(document.getElementById('s5-width')?.value || '0.8');
+  const alpha = parseFloat(document.getElementById('s5-alpha')?.value || '0.9');
+
+  const padL = 52, padR = 18, padT = 36, padB = 46;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const maxV = Math.max(160, Math.ceil(Math.max(...vals) / 20) * 20 + 20);
+
+  ctx.fillStyle = '#1A1A1A';
+  ctx.font = 'bold 13px Poppins, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Daily Social Media Screen Time', padL + plotW / 2, 20);
+
+  for (let v = 0; v <= maxV; v += 20) {
+    const y = padT + plotH - (v / maxV) * plotH;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '10px Fira Code, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(v, padL - 7, y + 3);
+  }
+
+  const slotW = plotW / apps.length;
+  const bw = slotW * barWFactor * 0.85;
+  apps.forEach((app, i) => {
+    const bh = (vals[i] / maxV) * plotH;
+    const x = padL + i * slotW + (slotW - bw) / 2;
+    const y = padT + plotH - bh;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = fillCol;
+    ctx.fillRect(x, y, bw, bh);
+    ctx.restore();
+
+    if (edgeCol !== 'none') {
+      ctx.strokeStyle = edgeCol;
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(x, y, bw, bh);
+    }
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 10px Fira Code, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(vals[i], x + bw / 2, y - 5);
+
+    ctx.font = '10px Poppins, sans-serif';
+    ctx.fillText(app, x + bw / 2, padT + plotH + 16);
+  });
+
+  ctx.strokeStyle = '#1A1A1A';
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(padL, padT, plotW, plotH);
+
+  ctx.fillStyle = '#1A1A1A';
+  ctx.font = 'bold 10.5px Poppins, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Social Media Apps', padL + plotW / 2, h - 8);
+
+  ctx.save();
+  ctx.translate(14, padT + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Time Spent (Minutes)', 0, 0);
+  ctx.restore();
+}
+
+/* SLIDE 8: WHY CSV & PANDAS */
+let foundCsvReasons = 0;
+function toggleWhyCsv(btn, isCorrect) {
+  const badge = btn.querySelector('.why-csv-badge');
+  if (isCorrect) {
+    if (!btn.classList.contains('selected-correct')) {
+      btn.classList.add('selected-correct');
+      if (badge) badge.innerText = '✅ Yes!';
+      foundCsvReasons++;
+      document.getElementById('why-csv-count').innerText = `${foundCsvReasons} / 3`;
+      if (foundCsvReasons === 3) {
+        const fb = document.getElementById('why-csv-feedback');
+        fb.className = 'bg-emerald-50 border-2 border-emerald-400 p-3 rounded-xl text-xs font-bold text-emerald-900 text-center';
+        fb.innerHTML = 'Awesome! You found all 3 reasons we use CSV files and Pandas!';
+        triggerSuccessConfetti();
+      } else playSound('correct');
+    }
+  } else {
+    btn.classList.add('selected-wrong');
+    if (badge) badge.innerText = '❌ Nope';
+    playSound('wrong');
+  }
+}
+
+/* SLIDE 10: VERTICAL VS HORIZONTAL TABBED LAB */
+let currentOrient = 'vertical';
+
+function switchOrientTab(mode) {
+  currentOrient = mode;
+  playSound('pop');
+  document.getElementById('tab-vertical').classList.toggle('active-orient-tab', mode === 'vertical');
+  document.getElementById('tab-horizontal').classList.toggle('active-orient-tab', mode === 'horizontal');
+
+  const colorSel = document.getElementById('s10-color');
+  const gridSel = document.getElementById('s10-grid-axis');
+
+  if (mode === 'vertical') {
+    document.getElementById('s10-code-comment').innerText = '# Create Vertical Bar Chart';
+    document.getElementById('s10-func-call').innerText = 'plt.bar';
+    colorSel.value = '#FF7F50';
+    gridSel.value = 'y';
+    document.getElementById('s10-labels-code').innerHTML = `<div>plt.xlabel(<span class="text-emerald-300">'Social Media Apps'</span>)</div><div>plt.ylabel(<span class="text-emerald-300">'Number of Users'</span>)</div>`;
+    document.getElementById('s10-save-code').innerHTML = `<div>plt.savefig(<span class="text-emerald-300">'social_media_vertical.png'</span>, dpi=150, bbox_inches=<span class="text-emerald-300">'tight'</span>)</div><div>plt.show()</div>`;
+    document.getElementById('s10-badge').innerText = 'plt.bar() • Vertical';
+    document.getElementById('s10-explain').innerHTML = `<strong class="text-alphagen-yellow">Vertical Bar Chart:</strong> Uses <code class="font-mono text-cyan-300">plt.bar()</code> with app names on the x-axis, bars growing upward, and <code class="font-mono">axis='y'</code> horizontal grid lines!`;
+  } else {
+    document.getElementById('s10-code-comment').innerText = '# Create Horizontal Bar Chart';
+    document.getElementById('s10-func-call').innerText = 'plt.barh';
+    colorSel.value = '#48D1CC';
+    gridSel.value = 'x';
+    document.getElementById('s10-labels-code').innerHTML = `<div>plt.xlabel(<span class="text-emerald-300">'Number of Users'</span>)</div><div>plt.ylabel(<span class="text-emerald-300">'Social Media Apps'</span>)</div>`;
+    document.getElementById('s10-save-code').innerHTML = `<div>plt.savefig(<span class="text-emerald-300">'social_media_horizontal.png'</span>, dpi=150, bbox_inches=<span class="text-emerald-300">'tight'</span>)</div><div>plt.show()</div>`;
+    document.getElementById('s10-badge').innerText = 'plt.barh() • Horizontal';
+    document.getElementById('s10-explain').innerHTML = `<strong class="text-alphagen-cyan">Horizontal Bar Chart:</strong> Uses <code class="font-mono text-yellow-300">plt.barh()</code> with app names on the y-axis, bars growing to the right, and <code class="font-mono">axis='x'</code> vertical grid lines!`;
+  }
+
+  renderS10Chart();
+}
+
+function renderS10Chart() {
+  const canvas = document.getElementById('canvas-s10-bar');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+
+  const apps = ['Instagram', 'TikTok', 'YouTube', 'Snapchat', 'Discord', 'Facebook', 'Reddit', 'LinkedIn'];
+  const users = [28, 22, 18, 12, 8, 5, 4, 3];
+  const barColor = document.getElementById('s10-color')?.value || '#FF7F50';
+  const gridAxis = document.getElementById('s10-grid-axis')?.value || 'y';
+  const gridStyle = document.getElementById('s10-grid-style')?.value || '--';
+  const gridAlpha = parseFloat(document.getElementById('s10-grid-alpha')?.value || '0.6');
+
+  function applyDash() {
+    if (gridStyle === '--') ctx.setLineDash([4, 3]);
+    else if (gridStyle === ':') ctx.setLineDash([2, 2]);
+    else ctx.setLineDash([]);
+  }
+
+  if (currentOrient === 'vertical') {
+    const padL = 46, padR = 16, padT = 36, padB = 46;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const maxV = 30;
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 13px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Social Media Usage Among 100 Students', padL + plotW / 2, 20);
+
+    for (let v = 0; v <= maxV; v += 5) {
+      const y = padT + plotH - (v / maxV) * plotH;
+      if (gridAxis === 'y' || gridAxis === 'both') {
+        ctx.save();
+        ctx.strokeStyle = `rgba(148,163,184,${gridAlpha})`;
+        applyDash();
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#334155';
+      ctx.font = '10px Fira Code, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(v, padL - 6, y + 3);
+    }
+
+    const slotW = plotW / apps.length;
+    const bw = slotW * 0.72;
+    apps.forEach((app, i) => {
+      const bh = (users[i] / maxV) * plotH;
+      const x = padL + i * slotW + (slotW - bw) / 2;
+      const y = padT + plotH - bh;
+      if (gridAxis === 'x' || gridAxis === 'both') {
+        ctx.save();
+        ctx.strokeStyle = `rgba(148,163,184,${gridAlpha})`;
+        applyDash();
+        ctx.beginPath();
+        ctx.moveTo(x + bw / 2, padT);
+        ctx.lineTo(x + bw / 2, padT + plotH);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = barColor;
+      ctx.fillRect(x, y, bw, bh);
+
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = '8.5px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(app, x + bw / 2, padT + plotH + 15);
+    });
+
+    ctx.strokeStyle = '#1A1A1A';
+    ctx.lineWidth = 1.3;
+    ctx.strokeRect(padL, padT, plotW, plotH);
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 10.5px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Social Media Apps', padL + plotW / 2, h - 8);
+    ctx.save();
+    ctx.translate(14, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('Number of Users', 0, 0);
+    ctx.restore();
+  } else {
+    const padL = 78, padR = 20, padT = 36, padB = 42;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const maxV = 30;
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 13px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Social Media Usage Among 100 Students', padL + plotW / 2, 20);
+
+    for (let v = 0; v <= maxV; v += 5) {
+      const x = padL + (v / maxV) * plotW;
+      if (gridAxis === 'x' || gridAxis === 'both') {
+        ctx.save();
+        ctx.strokeStyle = `rgba(148,163,184,${gridAlpha})`;
+        applyDash();
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + plotH);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#334155';
+      ctx.font = '10px Fira Code, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(v, x, padT + plotH + 15);
+    }
+
+    const slotH = plotH / apps.length;
+    const bh = slotH * 0.72;
+    apps.forEach((app, i) => {
+      const bw = (users[i] / maxV) * plotW;
+      const y = padT + (apps.length - 1 - i) * slotH + (slotH - bh) / 2;
+      if (gridAxis === 'y' || gridAxis === 'both') {
+        ctx.save();
+        ctx.strokeStyle = `rgba(148,163,184,${gridAlpha})`;
+        applyDash();
+        ctx.beginPath();
+        ctx.moveTo(padL, y + bh / 2);
+        ctx.lineTo(padL + plotW, y + bh / 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = barColor;
+      ctx.fillRect(padL, y, bw, bh);
+
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = '10px Poppins, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(app, padL - 8, y + bh / 2 + 3.5);
+    });
+
+    ctx.strokeStyle = '#1A1A1A';
+    ctx.lineWidth = 1.3;
+    ctx.strokeRect(padL, padT, plotW, plotH);
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 10.5px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Number of Users', padL + plotW / 2, h - 8);
+    ctx.save();
+    ctx.translate(15, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('Social Media Apps', 0, 0);
+    ctx.restore();
+  }
+}
+
+/* CHECKLIST TOGGLER */
+function toggleCheck(cardId, prefix, total) {
+  playSound('pop');
+  document.getElementById(cardId)?.classList.toggle('checked');
+  let count = 0;
+  for (let i = 1; i <= total; i++) {
+    if (document.getElementById(`${prefix}-${i}`)?.classList.contains('checked')) count++;
+  }
+  const el = document.getElementById(`${prefix}-count`);
+  if (el) el.innerText = `${count} / ${total}`;
+  if (count === total) triggerSuccessConfetti();
+}
+
+/* FINAL QUIZ */
+function checkFinalQuiz(btn, isCorrect) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+  if (isCorrect) {
+    btn.classList.add('selected-correct');
+    playSound('correct');
+  } else {
+    btn.classList.add('selected-wrong');
+    playSound('wrong');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') handleNextOrFinish();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+window.addEventListener('resize', fitStageToScreen);
+
+function initBarPresentation() {
+  currentSlide = 1;
+  initHeaderDots();
+  updateSlideDisplay();
+  fitStageToScreen();
+  initS5Dropdowns();
+  renderS5Chart();
+  renderS10Chart();
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initBarPresentation);
+} else {
+  initBarPresentation();
+}
+</script>
+</body>
+</html>
