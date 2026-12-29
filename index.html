@@ -373,7 +373,7 @@
 
       <div class="flex items-center gap-3">
         <span id="slide-counter-pill" class="text-xs font-bold text-alphagen-purple bg-alphagen-purpleGhost px-3.5 py-1.5 rounded-full border border-alphagen-purplePale">
-          Slide 1 / 12
+          Slide 1 / 16
         </span>
 
         <select id="slide-dropdown" onchange="goToSlide(parseInt(this.value))" class="text-xs font-bold text-alphagen-nearBlack bg-alphagen-lightGrey hover:bg-slate-200 border border-slate-200 px-3 py-1.5 rounded-xl cursor-pointer focus:outline-none focus:border-alphagen-purple transition max-w-[235px]">
@@ -388,7 +388,11 @@
           <option value="9">9. Sample CSV: social_media_usage.csv</option>
           <option value="10">10. Lab: Vertical vs Horizontal</option>
           <option value="11">11. Coding Challenges (V &amp; H)</option>
-          <option value="12">12. Final Knowledge Check</option>
+          <option value="12">12. Two CSVs: SG vs KL Weather</option>
+          <option value="13">13. Lab: Dual Bar Chart Comparison</option>
+          <option value="14">14. Challenge: Movie Ticket Sales</option>
+          <option value="15">15. Recap: Side-by-Side Bars</option>
+          <option value="16">16. Final Knowledge Check</option>
         </select>
 
         <button onclick="toggleAudio()" id="audio-btn" class="w-9 h-9 rounded-xl bg-alphagen-purpleGhost hover:bg-alphagen-purplePale text-alphagen-purple border border-alphagen-purplePale flex items-center justify-center text-sm transition btn-interactive" title="Toggle Sound">
@@ -475,7 +479,7 @@
               </div>
               <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 flex items-center gap-3.5">
                 <div class="w-9 h-9 rounded-xl bg-alphagen-coral text-white font-extrabold flex items-center justify-center shrink-0">4</div>
-                <span class="text-sm font-bold text-slate-100">Changing Axes: Vertical (<code class="font-mono text-yellow-300 text-xs">plt.bar()</code>) vs Horizontal (<code class="font-mono text-yellow-300 text-xs">plt.barh()</code>)</span>
+                <span class="text-sm font-bold text-slate-100">Comparing two datasets side by side (<code class="font-mono text-yellow-300 text-xs">x ± width/2</code>)</span>
               </div>
             </div>
           </div>
@@ -488,7 +492,6 @@
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Real-World Uses</span>
         <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Applications of Bar Charts</h2>
-       
       </div>
 
       <div class="grid grid-cols-3 gap-4 my-auto">
@@ -547,7 +550,6 @@
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Interactive Check</span>
         <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Which Types of Data Can Be Visualized with Bar Charts?</h2>
-      
       </div>
 
       <div class="grid grid-cols-5 gap-3 my-auto">
@@ -577,7 +579,6 @@
         </button>
       </div>
 
-      <!-- Dynamic Feedback Box -->
       <div id="bar-dt-feedback" class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-2xl p-4 text-center text-sm font-bold text-alphagen-purple min-h-[78px] flex flex-col items-center justify-center gap-1">
         <span>Click any data type card above to see if it works with a Bar Chart!</span>
         <span class="text-xs font-semibold text-alphagen-midGrey">Found correct types: <strong id="bar-dt-count" class="text-alphagen-purple">0 / 3</strong></span>
@@ -592,7 +593,6 @@
       </div>
 
       <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
-        <!-- Left: Interactive Code with Dropdowns (7 cols) -->
         <div class="col-span-7 bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 text-white flex flex-col justify-between shadow-xl">
           <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 font-mono text-[11px] leading-snug space-y-1 max-h-[345px] overflow-y-auto">
             <div id="s5-line-1" onclick="explainS5Line(1)" class="code-line-row active-line">
@@ -663,7 +663,6 @@
           </div>
         </div>
 
-        <!-- Right: Live Bar Chart Output (5 cols) -->
         <div class="col-span-5 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-4 flex flex-col justify-between items-center">
           <div class="w-full flex justify-between items-center">
             <span class="text-xs font-extrabold text-alphagen-purple uppercase"><i class="fa-solid fa-chart-column mr-1"></i> Live Bar Chart</span>
@@ -681,7 +680,7 @@
       </div>
     </div>
 
-    <!-- ================= SLIDE 6: CODING ACTIVITIES 1 & 2 (NO SYNTAX) ================= -->
+    <!-- ================= SLIDE 6: CODING ACTIVITIES 1 & 2 ================= -->
     <div id="slide-6" class="slide-panel bg-white justify-between">
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Hands-On Practice</span>
@@ -689,7 +688,6 @@
       </div>
 
       <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
-        <!-- Activity 1 -->
         <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <span class="bg-alphagen-purple text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CODING ACTIVITY 1</span>
@@ -716,7 +714,6 @@
           </div>
         </div>
 
-        <!-- Activity 2 -->
         <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CODING ACTIVITY 2</span>
@@ -751,11 +748,9 @@
         <i class="fa-solid fa-file-csv text-alphagen-yellowDark"></i> SECTION 2
       </div>
 
-      <h2 class="text-4xl md:text-5xl font-extrabold text-alphagen-nearBlack mb-4 leading-tight max-w-3xl">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-alphagen-nearBlack mb-6 leading-tight max-w-3xl">
         Plotting Bar Charts Using <br><span class="spark-wavy-underline">CSV and Pandas</span>
       </h2>
-
-    
 
       <button onclick="nextSlide(); playSound('pop')" class="bg-alphagen-purple hover:bg-alphagen-purpleDark text-white font-extrabold text-lg px-10 py-4 rounded-2xl shadow-lg btn-interactive flex items-center gap-3">
         <span>Continue to Section 2</span>
@@ -768,7 +763,6 @@
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Concept Check</span>
         <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Why Do We Need to Use CSV and Pandas?</h2>
-       
       </div>
 
       <div class="grid grid-cols-2 gap-4 my-auto">
@@ -810,7 +804,7 @@
       </div>
     </div>
 
-    <!-- ================= SLIDE 9: SAMPLE CSV FILE (social_media_usage.csv) ================= -->
+    <!-- ================= SLIDE 9: SAMPLE CSV FILE ================= -->
     <div id="slide-9" class="slide-panel bg-white justify-between">
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Dataset Preview</span>
@@ -818,7 +812,6 @@
       </div>
 
       <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
-        <!-- Raw CSV -->
         <div class="col-span-5 bg-slate-900 border-2 border-slate-800 rounded-3xl p-5 text-white flex flex-col justify-between shadow-xl">
           <div>
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
@@ -842,7 +835,6 @@
           </div>
         </div>
 
-        <!-- Pandas DataFrame Table -->
         <div class="col-span-7 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <h3 class="font-extrabold text-base text-alphagen-purple mb-2.5">How Pandas Loads It into a DataFrame</h3>
@@ -876,7 +868,7 @@
       </div>
     </div>
 
-    <!-- ================= SLIDE 10: TABBED VERTICAL VS HORIZONTAL BAR CHART LAB ================= -->
+    <!-- ================= SLIDE 10: TABBED VERTICAL VS HORIZONTAL LAB ================= -->
     <div id="slide-10" class="slide-panel bg-white justify-between">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -884,7 +876,6 @@
           <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Social Media Usage: Vertical vs Horizontal</h2>
         </div>
 
-        <!-- Tabs -->
         <div class="flex gap-2.5">
           <button id="tab-vertical" onclick="switchOrientTab('vertical')" class="orient-tab active-orient-tab">
             <i class="fa-solid fa-chart-column"></i> Vertical Bar Chart
@@ -896,7 +887,6 @@
       </div>
 
       <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
-        <!-- Left: Dynamic Code Panel (7 cols) -->
         <div class="col-span-7 bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 text-white flex flex-col justify-between shadow-xl">
           <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 font-mono text-[11px] leading-snug space-y-1.5 max-h-[345px] overflow-y-auto">
             <div class="text-slate-400"># Import libraries</div>
@@ -961,7 +951,6 @@
           </div>
         </div>
 
-        <!-- Right: Live Chart Canvas (5 cols) -->
         <div class="col-span-5 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-4 flex flex-col justify-between items-center">
           <div class="w-full flex justify-between items-center">
             <span class="text-xs font-extrabold text-alphagen-purple uppercase"><i class="fa-solid fa-display mr-1"></i> Live Chart Output</span>
@@ -979,7 +968,7 @@
       </div>
     </div>
 
-    <!-- ================= SLIDE 11: CODING CHALLENGES (VERTICAL & HORIZONTAL, NO SYNTAX) ================= -->
+    <!-- ================= SLIDE 11: CODING CHALLENGES (V & H) ================= -->
     <div id="slide-11" class="slide-panel bg-white justify-between">
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Hands-On Practice</span>
@@ -987,7 +976,6 @@
       </div>
 
       <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
-        <!-- Challenge 1: Vertical -->
         <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <span class="bg-alphagen-purple text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CHALLENGE 1 • VERTICAL</span>
@@ -1018,7 +1006,6 @@
           </div>
         </div>
 
-        <!-- Challenge 2: Horizontal -->
         <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-3xl p-5 flex flex-col justify-between">
           <div>
             <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">CHALLENGE 2 • HORIZONTAL</span>
@@ -1051,15 +1038,389 @@
       </div>
     </div>
 
-    <!-- ================= SLIDE 12: FINAL KNOWLEDGE CHECK ================= -->
+    <!-- ================= SLIDE 12: TWO CSVs — SINGAPORE VS KUALA LUMPUR ================= -->
     <div id="slide-12" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Section 3 • Comparing Two Datasets</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Two CSV Files: Singapore vs Kuala Lumpur Weather</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
+        <!-- Singapore CSV + DataFrame -->
+        <div class="bg-alphagen-cyanPale/40 border-2 border-alphagen-cyanDark/30 rounded-3xl p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow">
+                  <i class="fa-solid fa-sun"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base text-alphagen-nearBlack">Singapore</h3>
+                  <span class="text-[11px] font-mono text-sky-700 font-bold">singapore_weather.csv</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-white border border-sky-200 text-sky-700 px-2.5 py-0.5 rounded-full font-bold">Avg_Temp_C</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2.5 items-stretch">
+              <div class="col-span-5 bg-slate-900 text-emerald-300 rounded-xl p-2.5 font-mono text-[10.5px] leading-relaxed">
+                <div class="text-alphagen-yellow font-bold border-b border-slate-700 pb-0.5 mb-1">Month,Avg_Temp_C</div>
+                <div>Mar,31.5</div>
+                <div>Apr,32.0</div>
+                <div>May,31.8</div>
+                <div>Jun,31.2</div>
+                <div>Jul,30.8</div>
+                <div>Aug,30.9</div>
+              </div>
+
+              <div class="col-span-7 bg-white rounded-xl border-2 border-sky-200 overflow-hidden shadow-sm">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead>
+                    <tr class="bg-sky-500 text-white font-extrabold">
+                      <th class="p-1.5 border-r border-sky-400">idx</th>
+                      <th class="p-1.5 border-r border-sky-400">Month</th>
+                      <th class="p-1.5">Avg_Temp_C</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono font-semibold text-alphagen-nearBlack">
+                    <tr class="border-b border-sky-100"><td class="p-1 border-r border-sky-100 text-slate-400">0</td><td class="p-1 border-r border-sky-100">Mar</td><td class="p-1 text-sky-700 font-bold">31.5</td></tr>
+                    <tr class="border-b border-sky-100 bg-sky-50/50"><td class="p-1 border-r border-sky-100 text-slate-400">1</td><td class="p-1 border-r border-sky-100">Apr</td><td class="p-1 text-sky-700 font-bold">32.0</td></tr>
+                    <tr class="border-b border-sky-100"><td class="p-1 border-r border-sky-100 text-slate-400">2</td><td class="p-1 border-r border-sky-100">May</td><td class="p-1 text-sky-700 font-bold">31.8</td></tr>
+                    <tr class="border-b border-sky-100 bg-sky-50/50"><td class="p-1 border-r border-sky-100 text-slate-400">3</td><td class="p-1 border-r border-sky-100">Jun</td><td class="p-1 text-sky-700 font-bold">31.2</td></tr>
+                    <tr class="border-b border-sky-100"><td class="p-1 border-r border-sky-100 text-slate-400">4</td><td class="p-1 border-r border-sky-100">Jul</td><td class="p-1 text-sky-700 font-bold">30.8</td></tr>
+                    <tr class="bg-sky-50/50"><td class="p-1 border-r border-sky-100 text-slate-400">5</td><td class="p-1 border-r border-sky-100">Aug</td><td class="p-1 text-sky-700 font-bold">30.9</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-sky-900 bg-white p-2 rounded-xl border border-sky-200 font-mono text-center">
+            sg = pd.read_csv("singapore_weather.csv")
+          </div>
+        </div>
+
+        <!-- Kuala Lumpur, Malaysia CSV + DataFrame -->
+        <div class="bg-alphagen-yellowPale/50 border-2 border-alphagen-yellowDark rounded-3xl p-4 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow">
+                  <i class="fa-solid fa-temperature-high"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base text-alphagen-nearBlack">Kuala Lumpur, Malaysia</h3>
+                  <span class="text-[11px] font-mono text-orange-700 font-bold">kuala_lumpur_weather.csv</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-white border border-orange-200 text-orange-700 px-2.5 py-0.5 rounded-full font-bold">Avg_Temp_C</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2.5 items-stretch">
+              <div class="col-span-5 bg-slate-900 text-emerald-300 rounded-xl p-2.5 font-mono text-[10.5px] leading-relaxed">
+                <div class="text-alphagen-yellow font-bold border-b border-slate-700 pb-0.5 mb-1">Month,Avg_Temp_C</div>
+                <div>Mar,33.1</div>
+                <div>Apr,33.4</div>
+                <div>May,33.0</div>
+                <div>Jun,32.5</div>
+                <div>Jul,32.1</div>
+                <div>Aug,32.3</div>
+              </div>
+
+              <div class="col-span-7 bg-white rounded-xl border-2 border-orange-200 overflow-hidden shadow-sm">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead>
+                    <tr class="bg-orange-500 text-white font-extrabold">
+                      <th class="p-1.5 border-r border-orange-400">idx</th>
+                      <th class="p-1.5 border-r border-orange-400">Month</th>
+                      <th class="p-1.5">Avg_Temp_C</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono font-semibold text-alphagen-nearBlack">
+                    <tr class="border-b border-orange-100"><td class="p-1 border-r border-orange-100 text-slate-400">0</td><td class="p-1 border-r border-orange-100">Mar</td><td class="p-1 text-orange-700 font-bold">33.1</td></tr>
+                    <tr class="border-b border-orange-100 bg-orange-50/50"><td class="p-1 border-r border-orange-100 text-slate-400">1</td><td class="p-1 border-r border-orange-100">Apr</td><td class="p-1 text-orange-700 font-bold">33.4</td></tr>
+                    <tr class="border-b border-orange-100"><td class="p-1 border-r border-orange-100 text-slate-400">2</td><td class="p-1 border-r border-orange-100">May</td><td class="p-1 text-orange-700 font-bold">33.0</td></tr>
+                    <tr class="border-b border-orange-100 bg-orange-50/50"><td class="p-1 border-r border-orange-100 text-slate-400">3</td><td class="p-1 border-r border-orange-100">Jun</td><td class="p-1 text-orange-700 font-bold">32.5</td></tr>
+                    <tr class="border-b border-orange-100"><td class="p-1 border-r border-orange-100 text-slate-400">4</td><td class="p-1 border-r border-orange-100">Jul</td><td class="p-1 text-orange-700 font-bold">32.1</td></tr>
+                    <tr class="bg-orange-50/50"><td class="p-1 border-r border-orange-100 text-slate-400">5</td><td class="p-1 border-r border-orange-100">Aug</td><td class="p-1 text-orange-700 font-bold">32.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-orange-900 bg-white p-2 rounded-xl border border-orange-200 font-mono text-center">
+            kl = pd.read_csv("kuala_lumpur_weather.csv")
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-2xl p-3 text-center text-xs font-bold text-alphagen-purple">
+        <i class="fa-solid fa-lightbulb text-alphagen-yellowDark mr-1"></i> Both CSVs share the exact same <strong>Month</strong> column (Mar–Aug) so we can compare Singapore and Kuala Lumpur bars side by side!
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 13: INTERACTIVE DUAL BAR CHART LAB ================= -->
+    <div id="slide-13" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Interactive Lab • Dual Bar Chart</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Comparing Two Bar Graphs: Singapore vs Kuala Lumpur</h2>
+      </div>
+
+      <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
+        <!-- Left: Scrollable Multi-Line Code -->
+        <div class="col-span-7 bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 text-white flex flex-col justify-between shadow-xl">
+          <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 font-mono text-[11px] leading-relaxed space-y-1.5 max-h-[345px] overflow-y-auto">
+            <div id="s13-line-1" onclick="explainS13Line(1)" class="code-line-row active-line space-y-0.5">
+              <div class="text-emerald-400 italic"># Import libraries</div>
+              <div><span class="text-purple-400 font-bold">import</span> pandas <span class="text-purple-400 font-bold">as</span> pd</div>
+              <div><span class="text-purple-400 font-bold">import</span> matplotlib.pyplot <span class="text-purple-400 font-bold">as</span> plt</div>
+              <div><span class="text-purple-400 font-bold">import</span> numpy <span class="text-purple-400 font-bold">as</span> np</div>
+            </div>
+
+            <div id="s13-line-2" onclick="explainS13Line(2)" class="code-line-row space-y-0.5">
+              <div class="text-emerald-400 italic"># Read both CSV files</div>
+              <div>sg = pd.read_csv(<span class="text-emerald-300">"singapore_weather.csv"</span>)</div>
+              <div>kl = pd.read_csv(<span class="text-emerald-300">"kuala_lumpur_weather.csv"</span>)</div>
+              <div class="pt-1 text-emerald-400 italic"># Pull out the columns we need</div>
+              <div>months = sg[<span class="text-emerald-300">"Month"</span>]</div>
+              <div>temp_sg = sg[<span class="text-emerald-300">"Avg_Temp_C"</span>]</div>
+              <div>temp_kl = kl[<span class="text-emerald-300">"Avg_Temp_C"</span>]</div>
+            </div>
+
+            <div id="s13-line-3" onclick="explainS13Line(3)" class="code-line-row space-y-0.5">
+              <div class="text-emerald-400 italic"># Create numbered parking spots: [0, 1, 2, 3, 4, 5]</div>
+              <div>x = np.<span class="text-yellow-300 font-bold">arange</span>(len(months))</div>
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                <span>width =</span>
+                <select id="s13-width" onchange="explainS13Line(3); renderS13DualChart()" class="code-select">
+                  <option value="0.25">0.25</option>
+                  <option value="0.35" selected>0.35</option>
+                  <option value="0.45">0.45</option>
+                </select>
+                <span class="text-emerald-400 italic"># how wide each bar is</span>
+              </div>
+            </div>
+
+            <div id="s13-line-4" onclick="explainS13Line(4)" class="code-line-row space-y-1">
+              <div class="text-emerald-400 italic"># Nudge bars left/right by half a bar's width</div>
+              <div>plt.<span class="text-yellow-300 font-bold">bar</span>(x - width/2, temp_sg, width,</div>
+              <div class="pl-6 flex flex-wrap items-center gap-1">
+                <span>color=</span>
+                <select id="s13-col1" onchange="explainS13Line(4); renderS13DualChart()" class="code-select">
+                  <option value="#87CEEB" selected>'skyblue'</option>
+                  <option value="#008080">'teal'</option>
+                  <option value="#5E48C4">'#5E48C4'</option>
+                </select>,
+                <span>label=<span class="text-emerald-300">'Singapore'</span>)</span>
+              </div>
+              <div>plt.<span class="text-yellow-300 font-bold">bar</span>(x + width/2, temp_kl, width,</div>
+              <div class="pl-6 flex flex-wrap items-center gap-1">
+                <span>color=</span>
+                <select id="s13-col2" onchange="explainS13Line(4); renderS13DualChart()" class="code-select">
+                  <option value="#F97316" selected>'orange'</option>
+                  <option value="#ED5661">'coral'</option>
+                  <option value="#FFD071">'#FFD071'</option>
+                </select>,
+                <span>label=<span class="text-emerald-300">'Kuala Lumpur'</span>)</span>
+              </div>
+            </div>
+
+            <div id="s13-line-5" onclick="explainS13Line(5)" class="code-line-row space-y-0.5">
+              <div>plt.title(<span class="text-emerald-300">'Summer Weather: Singapore vs Kuala Lumpur'</span>)</div>
+              <div>plt.xlabel(<span class="text-emerald-300">'Months'</span>)</div>
+              <div>plt.ylabel(<span class="text-emerald-300">'Average Temp (°C)'</span>)</div>
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                <span>plt.<span class="text-yellow-300 font-bold">xticks</span>(x, months, rotation=</span>
+                <select id="s13-rot" onchange="explainS13Line(5); renderS13DualChart()" class="code-select">
+                  <option value="0">0</option>
+                  <option value="30">30</option>
+                  <option value="45" selected>45</option>
+                </select>)
+                <span class="text-emerald-400 italic"># swap numbers for month names</span>
+              </div>
+            </div>
+
+            <div id="s13-line-6" onclick="explainS13Line(6)" class="code-line-row space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span>plt.<span class="text-yellow-300 font-bold">legend</span>()</span>
+                <span class="text-emerald-400 italic"># show the legend</span>
+                <label class="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-alphagen-cyan cursor-pointer bg-slate-800 px-2 py-0.5 rounded">
+                  <input type="checkbox" id="s13-legend-cb" checked onchange="explainS13Line(6); renderS13DualChart()" class="accent-cyan-400">
+                  Show
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span>plt.<span class="text-yellow-300 font-bold">tight_layout</span>()</span>
+                <span class="text-emerald-400 italic"># adjust spacing so nothing overlaps</span>
+                <label class="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-alphagen-yellow cursor-pointer bg-slate-800 px-2 py-0.5 rounded">
+                  <input type="checkbox" id="s13-tight-cb" checked onchange="explainS13Line(6); renderS13DualChart()" class="accent-amber-400">
+                  On
+                </label>
+              </div>
+            </div>
+
+            <div id="s13-line-7" onclick="explainS13Line(7)" class="code-line-row space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span>plt.grid(axis=<span class="text-emerald-300">'y'</span>, linestyle=<span class="text-emerald-300">'--'</span>, alpha=0.5)</span>
+                <span class="text-emerald-400 italic"># add horizontal guide lines</span>
+              </div>
+              <div>plt.show() <span class="text-emerald-400 italic"># display the final chart</span></div>
+            </div>
+          </div>
+
+          <div id="s13-explain" class="bg-slate-950/95 p-3 rounded-2xl border border-alphagen-cyan/40 text-xs font-sans text-slate-200 leading-relaxed">
+            <strong class="text-alphagen-yellow"><i class="fa-solid fa-circle-info mr-1"></i> Student Tip:</strong> Click any block of code above for a friendly explanation! Remember: <span class="text-emerald-400 italic font-mono"># green italic text</span> is a comment—Python ignores it.
+          </div>
+        </div>
+
+        <!-- Right: Live Dual Bar Chart Canvas -->
+        <div class="col-span-5 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-4 flex flex-col justify-between items-center">
+          <div class="w-full flex justify-between items-center">
+            <span class="text-xs font-extrabold text-alphagen-purple uppercase"><i class="fa-solid fa-chart-column mr-1"></i> Live Comparison</span>
+            <span class="text-[10px] font-mono font-bold bg-white px-2.5 py-0.5 rounded-full border border-alphagen-purplePale text-alphagen-purple">SG vs KL</span>
+          </div>
+
+          <div class="my-auto w-full bg-white rounded-2xl border-2 border-slate-300 p-2 shadow-md flex items-center justify-center">
+            <canvas id="canvas-s13-dual" width="440" height="310" class="w-full h-auto rounded-lg"></canvas>
+          </div>
+
+          <div class="w-full bg-white p-2 rounded-xl border border-alphagen-purplePale text-center text-[11px] font-bold text-alphagen-purple">
+            Singapore: <code>x - width/2</code> &nbsp;|&nbsp; Kuala Lumpur: <code>x + width/2</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 14: CODING CHALLENGE — MOVIE TICKET SALES ================= -->
+    <div id="slide-14" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Hands-On Challenge</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Coding Challenge: Movie Ticket Sales Comparison</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 my-auto items-stretch">
+        <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-purple text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">YOUR TASK</span>
+            <h3 class="font-extrabold text-lg text-alphagen-purple mt-2 mb-3">Two Movie Halls • Two Cities (Jan–Dec)</h3>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="checkbox-card" id="c3-1" onclick="toggleCheck('c3-1', 'c3', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">1. Create two CSV files (e.g., <strong>hall_city1.csv</strong> &amp; <strong>hall_city2.csv</strong>) with columns <strong>Month</strong> (Jan–Dec) and <strong>Tickets_Sold</strong>.</span>
+              </div>
+              <div class="checkbox-card" id="c3-2" onclick="toggleCheck('c3-2', 'c3', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">2. Load both CSVs with Pandas and position the bars side by side using <strong>np.arange()</strong> and <strong>width = 0.35</strong>.</span>
+              </div>
+              <div class="checkbox-card" id="c3-3" onclick="toggleCheck('c3-3', 'c3', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">3. Add distinct bar colors, clear labels, a <strong>legend</strong>, rotated month names with <strong>plt.xticks()</strong>, and a grid.</span>
+              </div>
+              <div class="checkbox-card" id="c3-4" onclick="toggleCheck('c3-4', 'c3', 4)">
+                <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+                <span class="font-bold text-alphagen-nearBlack">4. Call <strong>plt.tight_layout()</strong> so no labels are clipped, save as a PNG, and display your chart.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 p-2.5 bg-white border border-alphagen-purplePale rounded-xl text-[11px] font-bold text-alphagen-purple">
+            Progress: <span id="c3-count">0 / 4</span> tasks completed
+          </div>
+        </div>
+
+        <div class="bg-alphagen-yellowPale/60 border-2 border-alphagen-yellowDark rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-alphagen-yellow text-alphagen-nearBlack text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">OBSERVATIONS TO MAKE</span>
+            <h3 class="font-extrabold text-lg text-alphagen-nearBlack mt-2 mb-3">Analyze Your Chart</h3>
+
+            <ul class="space-y-3 text-xs font-semibold text-alphagen-nearBlack">
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-yellowDark/50 flex items-start gap-3 shadow-sm">
+                <i class="fa-solid fa-magnifying-glass-chart text-alphagen-purple text-base mt-0.5"></i>
+                <span>Which month had the <strong>highest ticket sales</strong> in each city? Were they the same month?</span>
+              </li>
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-yellowDark/50 flex items-start gap-3 shadow-sm">
+                <i class="fa-solid fa-arrows-left-right text-alphagen-coral text-base mt-0.5"></i>
+                <span>Which city sold more tickets overall during the <strong>summer</strong> (Apr–Jun) vs <strong>festive season</strong> (Oct–Dec)?</span>
+              </li>
+              <li class="bg-white p-3.5 rounded-2xl border border-alphagen-yellowDark/50 flex items-start gap-3 shadow-sm">
+                <i class="fa-solid fa-sliders text-emerald-600 text-base mt-0.5"></i>
+                <span>What happens if you change <strong>width</strong> from <code>0.35</code> to <code>0.5</code> or remove <code>plt.tight_layout()</code>?</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-3 p-2.5 bg-white border border-alphagen-yellowDark rounded-xl text-[11px] font-bold text-alphagen-nearBlack text-center">
+            Try swapping colors and legend names to make your comparison instantly readable!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 15: QUICK CONCEPT RECAP — SIDE-BY-SIDE BARS ================= -->
+    <div id="slide-15" class="slide-panel bg-white justify-between">
+      <div>
+        <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Quick Concept Recap</span>
+        <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">How Side-by-Side Bars Sit Around Center <code class="font-mono">x</code></h2>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6 my-auto items-center">
+        <div class="col-span-7 bg-alphagen-purpleGhost border-2 border-alphagen-purplePale rounded-3xl p-6 flex flex-col items-center justify-center">
+          <div class="w-full max-w-lg">
+            <div class="flex items-end justify-center gap-0 h-48 border-b-4 border-alphagen-nearBlack relative px-8">
+              <div class="absolute bottom-0 left-1/2 -translate-x-1/2 h-52 border-l-2 border-dashed border-alphagen-purple flex flex-col items-center justify-start pointer-events-none">
+                <span class="bg-alphagen-purple text-white text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full -mt-3">center x</span>
+              </div>
+
+              <div class="w-28 h-36 bg-sky-400 border-2 border-sky-600 rounded-t-xl flex flex-col items-center justify-center text-white font-extrabold shadow-md">
+                <span class="text-xs font-mono">Singapore</span>
+                <span class="text-[11px] bg-sky-600/80 px-2 py-0.5 rounded mt-1 font-mono">x - width/2</span>
+              </div>
+
+              <div class="w-28 h-40 bg-orange-400 border-2 border-orange-600 rounded-t-xl flex flex-col items-center justify-center text-white font-extrabold shadow-md">
+                <span class="text-xs font-mono">Kuala Lumpur</span>
+                <span class="text-[11px] bg-orange-600/80 px-2 py-0.5 rounded mt-1 font-mono">x + width/2</span>
+              </div>
+            </div>
+
+            <div class="flex justify-center gap-6 mt-4 text-xs font-bold text-alphagen-nearBlack">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-sky-400 inline-block"></span>
+                <span>Half a bar LEFT of <code>x</code></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-orange-400 inline-block"></span>
+                <span>Half a bar RIGHT of <code>x</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 space-y-3">
+          <div class="bg-slate-900 text-white p-4 rounded-2xl border-2 border-slate-800 shadow-lg">
+            <h3 class="font-extrabold text-sm text-alphagen-yellow mb-1"><i class="fa-solid fa-arrows-left-right mr-1.5"></i> Why divide by 2?</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              Every bar is drawn from its center. If you placed both bars at <code class="font-mono text-cyan-300">x</code>, one would cover the other! Moving one left by <strong>half a bar</strong> (<code class="font-mono">width/2</code>) and the other right by <strong>half a bar</strong> (<code class="font-mono">width/2</code>) makes them touch neatly side by side.
+            </p>
+          </div>
+
+          <div class="bg-alphagen-yellowPale/60 p-4 rounded-2xl border-2 border-alphagen-yellowDark">
+            <h3 class="font-extrabold text-sm text-alphagen-nearBlack mb-1"><i class="fa-solid fa-tags text-alphagen-purple mr-1.5"></i> Month labels stay centered!</h3>
+            <p class="text-xs text-alphagen-darkGrey leading-relaxed">
+              Because the two bars are balanced around <code class="font-mono text-purple-700 font-bold">x</code>, calling <code class="font-mono text-purple-700 font-bold">plt.xticks(x, months)</code> puts each month name right in the middle underneath its pair of bars.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 16: FINAL KNOWLEDGE CHECK ================= -->
+    <div id="slide-16" class="slide-panel bg-white justify-between">
       <div>
         <span class="text-xs uppercase font-extrabold tracking-wider text-alphagen-purple bg-alphagen-purpleGhost px-4 py-1.5 rounded-md border border-alphagen-purplePale">Final Knowledge Check</span>
         <h2 class="text-3xl font-extrabold text-alphagen-purple mt-1">Bar Chart Mastery Quiz</h2>
       </div>
 
       <div class="space-y-3 my-auto">
-        <!-- Q1 -->
         <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
           <div class="max-w-md">
             <h4 class="font-extrabold text-sm text-alphagen-nearBlack">1. What is the correct syntax for plotting a vertical bar chart in Matplotlib?</h4>
@@ -1071,7 +1432,6 @@
           </div>
         </div>
 
-        <!-- Q2 -->
         <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
           <div class="max-w-md">
             <h4 class="font-extrabold text-sm text-alphagen-nearBlack">2. What is the syntax for reading a CSV file into a Pandas DataFrame?</h4>
@@ -1083,7 +1443,6 @@
           </div>
         </div>
 
-        <!-- Q3 -->
         <div class="bg-alphagen-purpleGhost border-2 border-alphagen-purplePale p-3.5 rounded-2xl flex items-center justify-between gap-4">
           <div class="max-w-md">
             <h4 class="font-extrabold text-sm text-alphagen-nearBlack">3. In <code class="font-mono text-purple-700">plt.bar(data['App'], data['Users'], color='coral')</code>, what are the 3 values used?</h4>
@@ -1126,7 +1485,7 @@
 
 <script>
 let currentSlide = 1;
-const totalSlides = 12;
+const totalSlides = 16;
 let soundEnabled = true;
 let audioCtx = null;
 
@@ -1655,6 +2014,133 @@ function renderS10Chart() {
   }
 }
 
+/* SLIDE 13: INTERACTIVE DUAL BAR CHART LAB */
+const s13LineHelp = {
+  1: '<strong class="text-alphagen-yellow">Imports:</strong> Loads our 3 helper toolkits: <strong>Pandas</strong> to read CSV tables, <strong>Matplotlib</strong> to draw charts, and <strong>NumPy</strong> to make numbered spots for our bars.',
+  2: '<strong class="text-alphagen-yellow">Reading Two CSVs:</strong> Opens both <strong>singapore_weather.csv</strong> and <strong>kuala_lumpur_weather.csv</strong> so we can pull out the matching Month names and temperatures.',
+  3: '<strong class="text-alphagen-yellow">np.arange(len(months)):</strong> Creates numbered spots (<code class="font-mono text-cyan-300">[0, 1, 2, 3, 4, 5]</code>) on the x-axis like parking spots for each month. <strong>width</strong> controls how wide each bar is.',
+  4: '<strong class="text-alphagen-yellow">Why x - width/2 &amp; x + width/2?</strong> Think of <code class="font-mono text-cyan-300">x</code> as the center mark. Nudging Singapore <strong>left by half a bar</strong> (<code class="font-mono">x - width/2</code>) and Kuala Lumpur <strong>right by half a bar</strong> (<code class="font-mono">x + width/2</code>) makes the two bars sit neatly side by side without overlapping!',
+  5: '<strong class="text-alphagen-yellow">plt.xticks(x, months, rotation=...):</strong> Swaps slot numbers <code class="font-mono">[0, 1, 2...]</code> back to month names and tilts them so they do not bump into each other.',
+  6: '<strong class="text-alphagen-yellow">legend() &amp; tight_layout():</strong> <code class="font-mono">plt.legend()</code> shows the color key box so viewers know which color is Singapore and which is Kuala Lumpur. <code class="font-mono">plt.tight_layout()</code> automatically tidies up margins so tilted labels and titles do not get cut off.',
+  7: '<strong class="text-alphagen-yellow">grid() &amp; show():</strong> <code class="font-mono">plt.grid(...)</code> adds horizontal guide lines behind the bars to compare heights easily. <code class="font-mono">plt.show()</code> displays the final chart on your screen!'
+};
+
+function explainS13Line(num) {
+  document.querySelectorAll('#slide-13 .code-line-row').forEach(r => r.classList.remove('active-line'));
+  document.getElementById(`s13-line-${num}`)?.classList.add('active-line');
+  const box = document.getElementById('s13-explain');
+  if (box && s13LineHelp[num]) box.innerHTML = s13LineHelp[num];
+}
+
+function renderS13DualChart() {
+  const canvas = document.getElementById('canvas-s13-dual');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+
+  const months = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+  const v1 = [31.5, 32.0, 31.8, 31.2, 30.8, 30.9];
+  const v2 = [33.1, 33.4, 33.0, 32.5, 32.1, 32.3];
+  const widthFactor = parseFloat(document.getElementById('s13-width')?.value || '0.35');
+  const col1 = document.getElementById('s13-col1')?.value || '#87CEEB';
+  const col2 = document.getElementById('s13-col2')?.value || '#F97316';
+  const rotDeg = parseInt(document.getElementById('s13-rot')?.value || '45', 10);
+  const showLegend = document.getElementById('s13-legend-cb')?.checked ?? true;
+  const tight = document.getElementById('s13-tight-cb')?.checked ?? true;
+
+  const padL = tight ? 48 : 34;
+  const padR = tight ? 16 : 6;
+  const padT = tight ? 38 : 22;
+  const padB = tight ? (rotDeg > 0 ? 54 : 42) : 22;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const maxV = 40;
+
+  ctx.fillStyle = '#1A1A1A';
+  ctx.font = 'bold 12px Poppins, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Summer Weather: Singapore vs Kuala Lumpur (°C)', padL + plotW / 2, tight ? 22 : 14);
+
+  for (let v = 0; v <= maxV; v += 5) {
+    const y = padT + plotH - (v / maxV) * plotH;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148,163,184,0.5)';
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '10px Fira Code, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(v, padL - 6, y + 3);
+  }
+
+  const slotW = plotW / months.length;
+  const bw = slotW * widthFactor;
+
+  months.forEach((m, i) => {
+    const center = padL + i * slotW + slotW / 2;
+
+    const bh1 = (v1[i] / maxV) * plotH;
+    ctx.fillStyle = col1;
+    ctx.fillRect(center - bw, padT + plotH - bh1, bw, bh1);
+
+    const bh2 = (v2[i] / maxV) * plotH;
+    ctx.fillStyle = col2;
+    ctx.fillRect(center, padT + plotH - bh2, bw, bh2);
+
+    ctx.save();
+    ctx.translate(center, padT + plotH + (rotDeg > 0 ? 12 : 15));
+    ctx.rotate((-rotDeg * Math.PI) / 180);
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = '10px Poppins, sans-serif';
+    ctx.textAlign = rotDeg > 0 ? 'right' : 'center';
+    ctx.fillText(m, 0, 0);
+    ctx.restore();
+  });
+
+  ctx.strokeStyle = '#1A1A1A';
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(padL, padT, plotW, plotH);
+
+  if (showLegend) {
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1;
+    ctx.fillRect(padL + 8, padT + 8, 114, 38);
+    ctx.strokeRect(padL + 8, padT + 8, 114, 38);
+
+    ctx.fillStyle = col1;
+    ctx.fillRect(padL + 15, padT + 15, 11, 9);
+    ctx.fillStyle = '#1A1A1A';
+    ctx.font = 'bold 10px Poppins, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Singapore', padL + 31, padT + 23);
+
+    ctx.fillStyle = col2;
+    ctx.fillRect(padL + 15, padT + 30, 11, 9);
+    ctx.fillStyle = '#1A1A1A';
+    ctx.fillText('Kuala Lumpur', padL + 31, padT + 38);
+  }
+
+  ctx.fillStyle = '#1A1A1A';
+  ctx.font = 'bold 10.5px Poppins, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Months', padL + plotW / 2, h - (tight ? 8 : 2));
+  ctx.save();
+  ctx.translate(tight ? 14 : 8, padT + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Avg Temp (°C)', 0, 0);
+  ctx.restore();
+}
+
 /* CHECKLIST TOGGLER */
 function toggleCheck(cardId, prefix, total) {
   playSound('pop');
@@ -1697,6 +2183,7 @@ function initBarPresentation() {
   initS5Dropdowns();
   renderS5Chart();
   renderS10Chart();
+  renderS13DualChart();
 }
 
 if (document.readyState === 'loading') {
